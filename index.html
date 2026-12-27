@@ -89,7 +89,7 @@ details{margin-top:18px}summary{cursor:pointer;min-height:44px;font-weight:500;p
 .kr{border-radius:50%!important;padding:0;display:grid;place-items:center;border:7px solid #fff;background:#10324a}
 .ktop{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:76px}.ktop h1{font-size:34px;font-weight:700;margin:0}
 .kpill{background:#fff;border-radius:30px;padding:6px 16px;font-weight:600;font-size:20px;display:flex;gap:8px;align-items:center}
-.kplay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 26px}.kplay button{min-height:122px;border-radius:32px;background:#ffcf3f;color:#10324a;font-weight:600;font-size:19px;padding:4px;display:grid;justify-items:center;align-content:center;gap:4px}.k .mbtn{background:#d23d55;color:#fff;border:7px solid #fff;width:112px;height:112px}.k .mbtn.on{background:#ff8064}
+.kplay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 26px}.kplay button{min-height:122px;border-radius:32px;background:#ffcf3f;color:#10324a;font-weight:600;font-size:19px;padding:4px;display:grid;justify-items:center;align-content:center;gap:4px}.k .mic{background:none;margin:0;padding:0;max-width:190px}.k .mic .bar{background:#0d6a90}.k .mic .bar i{background:#ffcf3f}.k .mbtn{background:#d23d55;color:#fff;border:7px solid #fff;width:112px;height:112px}.k .mbtn.on{background:#ff8064}
 .kway{list-style:none;margin:0;padding:0;position:relative}.kway>svg{position:absolute;inset:0;width:100%;height:100%}
 .kway li{height:168px;display:flex;align-items:center;justify-content:space-between;position:relative}.kway li.l{flex-direction:row-reverse}
 .kway li>button{width:142px;height:142px;flex:none;border-radius:50%;border:7px solid #fff;background:#bdeaf5;padding:0;display:grid;place-items:center;align-content:center}.kway .done>button{background:#fff;border-color:#ffcf3f}.kway .now>button{background:#fff;box-shadow:0 0 0 8px #ff7f6b}
@@ -978,6 +978,41 @@ const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='Mac
 let srBad=!SR||(IOS&&(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches));
 let recBad=!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder);
 let V={},live=null;
+/* בדיקת דיבור בתוך המכשיר (תיקיית asr): עובדת גם באייפון מהמסך הבית, והקול לא יוצא מהטלפון */
+const ASR={ok:false,ready:false,v:0,w:null,cb:{},n:0};
+const simd=()=>{try{return WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))}catch(e){return false}};
+async function asrProbe(){if(window.claude||recBad||!window.Worker||!window.OfflineAudioContext||!window.WebAssembly||!simd()||!/^https?:$/.test(location.protocol))return;
+  try{const x=await fetch('asr/tokens.txt');if(!x.ok)return;ASR.ok=true;if(db.mic==='on'){db.mic=null;save()}if(!V.on&&(view==='ses'||view==='talk1'||view==='kme'))render()}catch(e){}}
+function asrFail(){ASR.ok=ASR.ready=false;try{ASR.w?.terminate()}catch(e){}ASR.w=null;for(const k in ASR.cb)ASR.cb[k](null);ASR.cb={}}
+function asrLoad(){if(ASR.w||!ASR.ok)return;const w=ASR.w=new Worker('asr/worker.js');
+  w.onerror=()=>{asrFail();render()};
+  w.onmessage=e=>{const m=e.data;if(m.op==='progress'){ASR.v=m.v;const b=document.getElementById('asrbar');if(b){b.style.width=m.v*100+'%';document.getElementById('asrpct').textContent=Math.round(m.v*100)+'%'}}
+    else if(m.op==='ready'){ASR.ready=true;if(document.getElementById('asrbar'))render()}
+    else if(m.op==='heard'){ASR.cb[m.id]?.(m);delete ASR.cb[m.id]}
+    else if(m.op==='error'){const off=!ASR.ready;asrFail();if(off){ASR.ok=true;V.err='ההורדה לא הושלמה. בודקים את החיבור לאינטרנט ומנסים שוב.';ASR.stop=1}render()}};
+  ASR.stop=0;w.postMessage({op:'load',id:0})}
+const asrHear=(pcm,targets)=>new Promise(res=>{const id=++ASR.n;ASR.cb[id]=res;ASR.w.postMessage({op:'hear',id,pcm,targets},[pcm.buffer])});
+// מקליטים עד שיש שקט אחרי הדיבור, ואז בודקים
+async function devListen(){if(live){live.stop();return}if(V.on)return;
+  try{speechSynthesis.cancel()}catch(e){}const me=V={on:1};render();
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});if(V!==me){st.getTracks().forEach(t=>t.stop());return}
+    const m=new MediaRecorder(st),ch=[],AC=window.AudioContext||window.webkitAudioContext,ac=new AC(),an=ac.createAnalyser(),buf=new Uint8Array(an.fftSize);ac.resume?.();ac.createMediaStreamSource(st).connect(an);live=m;
+    let noise=99,spoke=0,quiet=0;const t0=Date.now(),iv=setInterval(()=>{an.getByteTimeDomainData(buf);let v=0;for(const b of buf)v+=(b-128)**2;v=Math.sqrt(v/buf.length);const t=Date.now()-t0;if(t<250)return;noise=Math.min(noise,Math.max(v,.35));
+      if(v>noise*3+.6){spoke+=100;quiet=0}else quiet+=100;if((spoke>=200&&quiet>=1300)||t>12000||(!spoke&&t>7000))if(m.state==='recording')m.stop()},100);
+    m.ondataavailable=e=>ch.push(e.data);
+    m.onstop=async()=>{clearInterval(iv);st.getTracks().forEach(t=>t.stop());ac.close().catch(()=>{});live=null;if(V!==me)return;me.on=2;render();let x=null;
+      try{const a=await new OfflineAudioContext(1,1,16000).decodeAudioData(await new Blob(ch,{type:m.mimeType}).arrayBuffer());x=await asrHear(a.getChannelData(0).slice(),micGoals(1).map(t=>t.replace(/\{me\}/g,' ')))}catch(e){}
+      if(V!==me)return;me.on=0;
+      if(!x){me.err='הבדיקה לא הצליחה. אפשר לנסות שוב או לדלג.';render();return}
+      if(x.quiet){me.err=isKid()?'':'לא שמענו. מתקרבים לטלפון ומנסים שוב.';render();if(isKid())kTalk();return}
+      heard(judge(x))};
+    m.start();render()}
+  catch(e){live=null;if(V===me){recBad=true;ASR.ok=false;me.on=0;me.err='הגישה למיקרופון נחסמה. ממשיכים לתרגל בקול בלי בדיקה.';render()}}}
+// gap: עד כמה מה שנאמר רחוק מהמשפט המבוקש. 0 = זהה
+function judge(x){const T=micGoals(1),c=T.map(t=>compare(t,x.text)),g=x.gaps;let i=0;
+  if(C&&C.sel==null){i=g.indexOf(Math.min(...g));if(g[i]>=3)i=c.reduce((b,q,k)=>q.ratio>c[b].ratio?k:b,0);const pass=g[i]<3||c[i].ratio>=.6;return{...c[i],i,ratio:pass?Math.max(.6,c[i].ratio):0}}
+  const b=c[0];if(K)return{...b,i:0,ratio:g[0]<4||(T.length>1&&g[0]===Math.min(...g)&&g[0]<30)?1:b.ratio};
+  const pass=b.ratio>=.75||(g[0]<2.5&&b.ratio>=.5);return{...b,i:0,pass,ratio:C&&pass?Math.max(.6,b.ratio):b.ratio}}
 const NUM='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
 const toks=s=>norm(s.replace(/\{me\}/g,' ').replace(/[-–—]/g,' ')).split(' ').filter(Boolean).map(w=>NUM[w]||w);
 const near=(a,b)=>{if(a===b)return true;if(Math.min(a.length,b.length)<4||Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;const x=a.slice(i),y=b.slice(i);return x.slice(1)===y.slice(1)||x.slice(1)===y||x===y.slice(1)};
@@ -987,16 +1022,18 @@ function compare(target,heard){const a=toks(target),b=toks(heard),L=Array.from({
   const hit=[];for(let i=0,j=0;i<a.length;i++){while(j<b.length&&!near(a[i],b[j])&&L[i][j+1]===L[i][j])j++;if(j<b.length&&near(a[i],b[j])&&L[i][j]===1+L[i+1][j+1]){hit.push(1);j++}else hit.push(0)}
   return{ratio:a.length?hit.filter(Boolean).length/a.length:0,hit,heard}}
 const isKid=()=>P()?.grade<5;
-const micMode=()=>isKid()?(P().kmic&&!srBad?'sr':'self'):db.mic==='on'&&!srBad?'sr':db.mic&&db.mic!=='off'&&!recBad?'rec':'self';
+const micMode=()=>isKid()?(P().kmic?(ASR.ok?'dev':!srBad?'sr':'self'):'self'):db.mic==='dev'&&ASR.ok?'dev':db.mic==='on'&&!srBad?'sr':db.mic&&db.mic!=='off'&&!recBad?'rec':'self';
 function hush(){try{live?.stop()}catch(e){}live=null;if(V.url)URL.revokeObjectURL(V.url);V={}}
 // משפט עם סימון המילים: כל מילה מוצגת נבדקת לפי החלקים שלה
 function marked(t,res){let k=0;return t.split(' ').map(w=>{const n=toks(w).length,h=res.hit.slice(k,k+n);k+=n;return n?`<span class="${h.every(Boolean)?'hit':'mis'}">${esc(w)}</span>`:esc(w)}).join(' ')}
 const MIC=(c='currentColor')=>`<svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44"><rect x="15" y="4" width="14" height="23" rx="7" fill="${c}"/><path d="M8 21a14 14 0 0 0 28 0M22 35v6M14 41h16" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/></svg>`;
 function vMic(){const m=micMode(),err=V.err?`<p role="status">${V.err}</p>`:'';
   if(!isKid()&&!db.mic)return`<div class="fb ask"><h2 style="margin:0">איך מתרגלים דיבור?</h2>
-    ${srBad?`<p>${IOS&&SR?'באייפון, בדיקת הדיבור פועלת רק כשפותחים את הקישור ב-Safari, ולא מהאייקון במסך הבית.':'הדפדפן הזה לא תומך בבדיקת דיבור.'}</p>`:'<button data-a="setmic" data-v="on"><b>עם בדיקה</b>הטלפון מקשיב ומראה אילו מילים נשמעו. הקול נשלח לשירות הזיהוי של הדפדפן, למשל של Google או Apple.</button>'}
+    ${ASR.ok?'<button data-a="setmic" data-v="dev"><b>עם בדיקה</b>הטלפון בודק אילו מילים נשמעו. הקול נשאר בטלפון ולא נשלח לשום מקום. בפעם הראשונה יורדים 58MB, ולכן עדיף Wi-Fi.</button>':srBad?`<p>${IOS&&SR?'באייפון, בדיקת הדיבור פועלת רק כשפותחים את הקישור ב-Safari, ולא מהאייקון במסך הבית.':'הדפדפן הזה לא תומך בבדיקת דיבור.'}</p>`:'<button data-a="setmic" data-v="on"><b>עם בדיקה</b>הטלפון מקשיב ומראה אילו מילים נשמעו. הקול נשלח לשירות הזיהוי של הדפדפן, למשל של Google או Apple.</button>'}
     ${recBad?'':'<button data-a="setmic" data-v="rec"><b>הקלטה אצלי בלבד</b>מקליטים, שומעים ומשווים לבד. ההקלטה לא נשלחת ולא נשמרת.</button>'}
     <button data-a="setmic" data-v="off"><b>בלי מיקרופון</b>שומעים ואומרים בקול.</button><p class="small" style="margin:0">כדאי להחליט יחד עם ההורים. אפשר לשנות בכל רגע במסך "אני".</p></div>`;
+  if(m==='dev'&&!ASR.ready){if(!ASR.stop)asrLoad();return`<div class="mic">${ASR.stop?'<button class="go" data-a="asrgo">ניסיון נוסף</button>':`<p>מכינים את בדיקת הדיבור: <span id="asrpct">${Math.round(ASR.v*100)}%</span></p><div class="bar" style="width:100%"><i id="asrbar" style="width:${ASR.v*100}%"></i></div>${isKid()?'':'<p class="small">ההורדה הגדולה היא פעם אחת בלבד. בינתיים אפשר לשמוע את המשפט, או לדלג.</p>'}`}${isKid()?'<button data-a="said">אמרתי בקול</button>':''}${err}</div>`}
+  if(m==='dev')return`<div class="mic"><button class="mbtn ${V.on===1?'on':''}" data-a="mic" ${V.on===2?'disabled':''} aria-label="${V.on===1?'סיום':'דיבור'}">${MIC()}</button><p role="status">${V.on===1?(isKid()?'':'מקשיבים עכשיו...'):V.on===2?'בודקים...':isKid()?'':'לוחצים ומדברים'}</p>${err}</div>`;
   if(m==='sr')return`<div class="mic"><button class="mbtn ${V.on?'on':''}" data-a="mic" aria-label="${V.on?'עצירה':'דיבור'}">${MIC()}</button><p>${V.on?'מקשיבים עכשיו...':isKid()?'':'לוחצים ומדברים'}</p>${err}</div>`;
   if(m==='rec')return`<div class="mic"><button class="mbtn ${V.on?'on':''}" data-a="rec" aria-label="${V.on?'סיום ההקלטה':'הקלטה'}">${MIC()}</button><p>${V.on?'מקליטים. לחיצה נוספת מסיימת.':V.url?'מקשיבים להקלטה ומשווים למשפט המקורי.':'לוחצים ומקליטים את עצמנו'}</p>${V.url?'<div class="row" style="justify-content:center"><button data-a="mine">ההקלטה שלי</button><button class="go" data-a="said">נשמע טוב</button></div>':''}${err}</div>`;
   return isKid()?`<div class="mic" style="background:none"><button class="mbtn" data-a="said" aria-label="אמרתי בקול">${MIC()}</button></div>`:`<div class="mic"><p>שומעים, ואז אומרים בקול.</p><button class="go" data-a="said">אמרתי בקול</button>${err}</div>`}
@@ -1019,14 +1056,14 @@ async function record(){if(live){live.stop();return}
   catch(e){recBad=true;live=null;if(V===me){me.err='המיקרופון לא זמין. ממשיכים לתרגל בקול בלי הקלטה.';render()}}}
 // מה אומרים עכשיו, ומה עושים עם התוצאה
 const stepNow=()=>view==='ses'?P()?.ses?.steps[P().ses.i]:null;
-function micGoals(){if(C)return C.sel!=null?[C.op[C.sel].en]:C.op.map(o=>o.en);if(K)return[K.st[K.i].say];return[stepNow().a]}
+function micGoals(dev){if(C)return C.sel!=null?[C.op[C.sel].en]:C.op.map(o=>o.en);if(K){const q=K.st[K.i],x=dev&&q.w&&SEA.find(x=>x.w.some(o=>o.w===q.w));return[q.say,...(x?x.w.map(o=>o.w).filter(w=>w!==q.w):[])]}return[stepNow().a]}
 function heard(b){const p=P();
   if(C){const o=C.op[C.sel??b.i];V={};
-    if(b.ratio<.6){V.err=`נשמע: <bdi class="en">${esc(b.heard)}</bdi>. מנסים שוב, לאט וברור.`;C.tries++;render();return}
+    if(b.ratio<.6){V.err=(b.heard?`נשמע: <bdi class="en">${esc(b.heard)}</bdi>. `:'')+'מנסים שוב, לאט וברור.';C.tries++;render();return}
     if(o.bad){if(!C.miss.includes(o.en)){C.miss.push(o.en);C.bad++}C.why=o.why;render();return}
     credit(p,{k:'speak'},true);C.spoken++;cNext(p,o);return}
-  if(K){const q=K.st[K.i];q.tries=(q.tries||0)+1;if(b.ratio>=.5||q.tries>=3){kSaid(p,b.ratio>=.5)}else{V={};render();speak([q.say])}return}
-  const q=stepNow();if(!q||q.done)return;V={};q.tries=(q.tries||0)+1;q.res=b;const ok=b.ratio>=.75;
+  if(K){const q=K.st[K.i];q.tries=(q.tries||0)+1;if(b.ratio>=.5||q.tries>=2){kSaid(p,b.ratio>=.5)}else{V={};render();speak([q.say])}return}
+  const q=stepNow();if(!q||q.done)return;V={};q.tries=(q.tries||0)+1;q.res=b;const ok=b.pass??b.ratio>=.75;
   if(ok||q.tries>=3){q.done=1;q.said=ok?1:0;credit(p,{k:'speak'},ok)}save();render();if(q.done)focusNext()}
 function saidIt(){const p=P();hush();
   if(C){cNext(p,C.op[C.sel]);return}if(K){kSaid(p,true);return}
@@ -1057,7 +1094,7 @@ function vTalk1(p){const T=TB[C.id],past=C.log.map(([a,,c])=>bubble(a)+bubble(c,
   let b=`<div class="chat">${past}<div class="say" id="now"><span class="en" lang="en">${esc(C.line.en)}</span>${C.he?`<span class="he">${esc(C.line.he)}</span>`:''}<button data-a="csay">השמעה</button> ${C.he?'':'<button data-a="che">תרגום</button>'}</div></div>`;
   if(s)b+=`<p>אומרים בקול:</p><div class="q en long" lang="en">${esc(me(s.en))}</div><p>${esc(me(s.he))}</p>${vMic()}<div class="row"><button data-a="csel">שומעים שוב</button><button data-a="cback">תשובה אחרת</button><button class="txt" data-a="cskip">דילוג על הדיבור</button></div>`;
   else{const hide=C.hard&&!C.hint;b+=`<p>${hide?'איך אומרים אחת מהתשובות האלה באנגלית?':'מה מתאים לענות?'}</p><div class="picks">${C.op.map((o,i)=>hide?`<div class="ex he" style="margin:0">${esc(me(o.he))}</div>`:`<button data-a="cpick" data-v="${i}" class="en ${C.miss.includes(o.en)?'miss':''}" ${C.miss.includes(o.en)?'disabled':''} lang="en">${esc(me(o.en))}</button>`).join('')}</div>${C.why?`<div class="fb" role="status"><b class="r">לא מתאים כאן</b><br>${mix(C.why)}</div>`:''}`;
-    if(micMode()==='sr'&&db.mic)b+=(hide?'':'<p style="margin-top:14px">אפשר ללחוץ על תשובה, או פשוט לומר אותה:</p>')+vMic();
+    if(/sr|dev/.test(micMode())&&db.mic)b+=(hide?'':'<p style="margin-top:14px">אפשר ללחוץ על תשובה, או פשוט לומר אותה:</p>')+vMic();
     else if(hide)b+='<p class="small">אומרים בקול, ואז בודקים את עצמנו.</p>';
     if(hide)b+='<button data-a="chint">הצגת התשובות באנגלית</button>'}
   return`<div class="w sec"><div class="row" style="justify-content:space-between"><h1 style="font-size:26px;margin:0">${T.n}</h1><button class="txt" data-a="cquit">יציאה</button></div><p class="small">${T.s}</p><div class="seg" role="img" aria-label="תור ${C.i+1} מתוך ${T.t.length}">${T.t.map((_,i)=>`<i class="${i<C.i?'a':i===C.i?'b':''}"></i>`).join('')}</div>${b}</div>`}
@@ -1133,7 +1170,7 @@ function kPlay(p){
 const kPar=p=>{const a=KW.filter(x=>p.kid?.w[x.w]!=null);return wrapK(`<div class="ktop">${HOUSE}</div><div class="kpar"><h1 style="font-size:32px">ההתקדמות של ${esc(p.name)}</h1><p>${kStars(p)} כוכבים מתוך ${SEA.length*3}, ${a.length} מילים מתוך ${KW.length}, ${p.last>=day()-1?p.streak:0} ימים ברצף.</p>${canSay?'':'<p><b>הדפדפן הזה לא תומך בהקראה, ולכן המילה מוצגת בכתב. כדאי לנסות ב-Chrome או ב-Safari.</b></p>'}
   <p class="small">המשחק בנוי על הקשבה ותמונות. כדאי לבדוק שהצליל פועל, ולשבת יחד בפעם הראשונה.</p>${a.length?`<ul class="wl">${a.map(x=>`<li><b class="en" lang="en">${x.w}</b><span>${x.h}</span></li>`).join('')}</ul>`:''}
   <label for="r-chg" style="margin-top:24px">כיתה<select id="r-chg">${GR.map((x,g)=>g?`<option value="${g}" ${p.grade===g?'selected':''}>כיתה ${x}</option>`:'').join('')}</select></label><p class="small">מכיתה ה׳ ומעלה נפתח מסלול הגדולים, עם מבחן רמה ודקדוק.</p>
-  ${srBad?'':`<label for="r-kmic">תרגול דיבור<select id="r-kmic"><option value="">בלי מיקרופון: הילד/ה אומר/ת בקול ולוחץ/ת</option><option value="1" ${p.kmic?'selected':''}>עם מיקרופון: הטלפון בודק את המילה</option></select></label><p class="small">עם מיקרופון, הקול נשלח לשירות הזיהוי של הדפדפן, למשל של Google או Apple. האפליקציה לא שומרת הקלטות.</p>`}<div class="row"><button data-a="copy" data-v="report">העתקת דוח</button><button data-a="copy" data-v="code">העתקת קוד גיבוי</button><button data-a="out">החלפת ילד/ה</button><button class="txt" data-a="del">מחיקת הפרופיל</button></div><p role="status" style="margin-top:12px">${esc(msg)}</p><textarea id="manual" readonly hidden rows="5" aria-label="טקסט להעתקה"></textarea><div id="sure" hidden><p>למחוק את כל ההתקדמות של ${esc(p.name)}? אי אפשר לבטל.</p><div class="row"><button data-a="del2">כן, למחוק</button><button data-a="nodel">לא</button></div></div>${vBoard()}</div>`)};
+  ${srBad&&!ASR.ok?'':`<label for="r-kmic">תרגול דיבור<select id="r-kmic"><option value="">בלי מיקרופון: הילד/ה אומר/ת בקול ולוחץ/ת</option><option value="1" ${p.kmic?'selected':''}>עם מיקרופון: הטלפון בודק את המילה</option></select></label><p class="small">${ASR.ok?'עם מיקרופון, הבדיקה נעשית בתוך הטלפון והקול לא נשלח לשום מקום. בפעם הראשונה יורדים 58MB, ולכן עדיף Wi-Fi. גם אם המילה לא זוהתה, הילד/ה ממשיכ/ה אחרי שני ניסיונות.':'עם מיקרופון, הקול נשלח לשירות הזיהוי של הדפדפן, למשל של Google או Apple. האפליקציה לא שומרת הקלטות.'}</p>`}<div class="row"><button data-a="copy" data-v="report">העתקת דוח</button><button data-a="copy" data-v="code">העתקת קוד גיבוי</button><button data-a="out">החלפת ילד/ה</button><button class="txt" data-a="del">מחיקת הפרופיל</button></div><p role="status" style="margin-top:12px">${esc(msg)}</p><textarea id="manual" readonly hidden rows="5" aria-label="טקסט להעתקה"></textarea><div id="sure" hidden><p>למחוק את כל ההתקדמות של ${esc(p.name)}? אי אפשר לבטל.</p><div class="row"><button data-a="del2">כן, למחוק</button><button data-a="nodel">לא</button></div></div>${vBoard()}</div>`)};
 
 /* ---- מסכים ---- */
 const lvName=l=>`רמה ${l+1}: ${LEVELS[l]}`;
@@ -1167,11 +1204,11 @@ const code=p=>btoa(unescape(encodeURIComponent(JSON.stringify({...p,ses:null})))
 const vMe=p=>head(p,`<h1>ההתקדמות שלי</h1><p>התחלנו ברמה ${p.first+1}, ועכשיו ברמה ${p.level+1} מתוך 5.</p>${lvBar(p)}`)+`<div class="w sec pad"><div class="nums"><div><b>${p.lessons}</b>שיעורים</div><div><b>${Object.keys(p.words).length}</b>מילים</div><div><b>${U.filter(u=>mastered(p,u.id)).length}/${U.length}</b>נושאים</div><div><b>${p.last>=day()-1?p.streak:0}</b>ימים ברצף</div></div>
 ${vBoard()}${vShop(p)}<h2 style="margin-top:32px">תשובות נכונות בניסיון ראשון</h2>${skBars(p.log)||'<p>הנתונים יופיעו אחרי השיעור הראשון.</p>'}
 <h2 style="margin-top:32px">דוח למורה וגיבוי</h2><p>הדוח הוא טקסט קצר שאפשר לשלוח למורה. קוד הגיבוי מעביר את ההתקדמות למכשיר אחר.</p><div class="row"><button data-a="copy" data-v="report">העתקת דוח למורה</button><button data-a="copy" data-v="code">העתקת קוד גיבוי</button></div><p role="status" style="margin-top:12px">${esc(msg)}</p><textarea id="manual" readonly hidden rows="5" aria-label="טקסט להעתקה"></textarea>
-<label for="r-chg" style="margin-top:24px">כיתה<select id="r-chg">${GR.map((x,g)=>g?`<option value="${g}" ${p.grade===g?'selected':''}>כיתה ${x}</option>`:'').join('')}</select></label><div class="row" style="margin-bottom:10px"><button data-a="resetmic">שינוי דרך תרגול הדיבור</button></div><div class="row"><button data-a="replace">מבחן רמה מחדש</button><button data-a="out">החלפת תלמיד/ה</button><button class="txt" data-a="del">מחיקת הפרופיל</button></div><div id="sure" hidden class="fb"><p>למחוק את כל ההתקדמות של ${esc(p.name)}? אי אפשר לבטל.</p><div class="row"><button data-a="del2">כן, למחוק</button><button data-a="nodel">לא</button></div></div></div>`;
+<label for="r-chg" style="margin-top:24px">כיתה<select id="r-chg">${GR.map((x,g)=>g?`<option value="${g}" ${p.grade===g?'selected':''}>כיתה ${x}</option>`:'').join('')}</select></label><div class="row" style="margin-bottom:10px"><button data-a="resetmic">שינוי דרך תרגול הדיבור</button></div><div class="row"><button data-a="replace">מבחן רמה מחדש</button><button data-a="out">החלפת תלמיד/ה</button><button class="txt" data-a="del">מחיקת הפרופיל</button></div><p class="small" style="margin-top:22px">גרסה 5. בדיקת הדיבור מבוססת על מודל NVIDIA NeMo Conformer-CTC, ברישיון <bdi>CC BY 4.0</bdi>.</p><div id="sure" hidden class="fb"><p>למחוק את כל ההתקדמות של ${esc(p.name)}? אי אפשר לבטל.</p><div class="row"><button data-a="del2">כן, למחוק</button><button data-a="nodel">לא</button></div></div></div>`;
 function vSes(p){const s=p.ses;if(s.end)return vEnd(p);const q=s.steps[s.i],pl=s.kind==='place';
   const top=`<div class="w sec ${q.done?'docked':''}"><div class="row" style="justify-content:space-between;margin-bottom:10px"><span style="font-weight:500">${pl?`מבחן רמה, שאלה ${s.i+1}`:esc(q.part||'')}</span><button class="txt" data-a="exit">שמירה ויציאה</button></div>${pl?'':`<div class="seg" role="progressbar" aria-label="התקדמות" aria-valuenow="${s.i}" aria-valuemax="${s.steps.length}">${s.steps.map((_,i)=>`<i class="${i<s.i?'a':i===s.i?'b':''}"></i>`).join('')}</div>`}`;
   const next='<button class="go" data-a="next" data-focus>הלאה</button>';let b='';
-  if(q.t==='speak'){const m=micMode();return top+`<p>${mix(q.p)}</p><div class="q en ${q.a.length>24?'long':''}" lang="en">${q.res?marked(q.a,q.res):esc(q.a)}</div><div class="row"><button data-a="say" data-v="${esc(q.a)}">השמעה</button><button data-a="slow" data-v="${esc(q.a)}">השמעה איטית</button></div>`+(q.done?`<div class="dock" role="status"><div class="w"><h2>${q.said?(q.res?'נשמע ברור':'יפה, ממשיכים'):'ממשיכים, ונחזור לזה'}</h2>${q.res?`<p>נשמעו ${q.res.hit.filter(Boolean).length} מתוך ${q.res.hit.length} מילים.</p>`:''}${next}</div></div>`:`${q.res?`<div class="fb" role="status">נשמע: <bdi class="en">${esc(q.res.heard)}</bdi><br>המילים המסומנות בקו לא זוהו. שומעים שוב ומנסים.</div>`:''}${vMic()}<button class="txt" data-a="next">דילוג</button>`)+'</div>'}
+  if(q.t==='speak'){const m=micMode();return top+`<p>${mix(q.p)}</p><div class="q en ${q.a.length>24?'long':''}" lang="en">${q.res?marked(q.a,q.res):esc(q.a)}</div><div class="row"><button data-a="say" data-v="${esc(q.a)}">השמעה</button><button data-a="slow" data-v="${esc(q.a)}">השמעה איטית</button></div>`+(q.done?`<div class="dock" role="status"><div class="w"><h2>${q.said?(q.res?'נשמע ברור':'יפה, ממשיכים'):'ממשיכים, ונחזור לזה'}</h2>${q.res?`<p>נשמעו ${q.res.hit.filter(Boolean).length} מתוך ${q.res.hit.length} מילים.</p>`:''}${next}</div></div>`:`${q.res?`<div class="fb" role="status">${q.res.heard?`נשמע: <bdi class="en">${esc(q.res.heard)}</bdi><br>`:''}המילים המסומנות בקו לא זוהו. שומעים שוב ומנסים.</div>`:''}${vMic()}<button class="txt" data-a="next">דילוג</button>`)+'</div>'}
   if(q.t==='read'){const x=SB[q.st];return top+`<h2 class="en" lang="en" style="text-align:left">${esc(x.n)}</h2>${storyText(x)}<div class="row">${next}${canSay?`<button data-a="tell" data-v="${x.id}">הקראת הסיפור</button>`:''}</div></div>`}
   if(q.t==='teach'){const u=UB[q.u];b=`<h2>${mix(u.n)}</h2><ul>${u.r.map(x=>`<li>${mix(x)}</li>`).join('')}</ul><h3>דוגמאות</h3>${u.e.map(e=>`<div class="ex"><span class="en" lang="en">${esc(e[0])}${/^(Do|Did|Where|How)\b(?! not)/.test(e[0])?'?':'.'}</span>${esc(e[1])}</div>`).join('')}${next}`}
   else if(q.t==='card'){const o=WB[q.w];b=`<div class="q en" lang="en" style="font-size:44px;font-weight:800;text-align:center">${o.w}</div><p style="text-align:center;font-size:24px">${esc(o.h)}</p><div class="ex"><span class="en" lang="en">${esc(o.e)}</span></div><div class="row">${next}${canSay?`<button data-a="say" data-v="${o.w}">השמעה</button>`:''}</div>`}
@@ -1206,13 +1243,13 @@ app.addEventListener('submit',e=>{e.preventDefault();
     const p={id:'p'+Date.now(),name:n,grade:+reg.grade,len:+reg.len,level:null,skills:{},units:{},words:{},miss:[],log:{},lessons:0,streak:0,last:0,ses:null};
     db.ps.push(p);db.cur=p.id;reg={name:'',grade:'',len:'6'};view='home';msg='';save();render();scrollTo(0,0)}});
 app.addEventListener('input',e=>{const k={'r-name':'name','r-grade':'grade','r-len':'len'}[e.target.id];if(k==='grade')document.getElementById('l-len').hidden=e.target.value&&e.target.value<5;if(k){reg[k]=e.target.value;window.claude?.hot?.snapshot(()=>({reg,view}))}});
-app.addEventListener('change',e=>{if(e.target.id==='r-kmic'){P().kmic=e.target.value?1:0;save();return}if(e.target.id!=='r-chg')return;const p=P();p.grade=+e.target.value;p.ses=null;K=null;view='home';msg='';save();render();scrollTo(0,0)});
+app.addEventListener('change',e=>{if(e.target.id==='r-kmic'){P().kmic=e.target.value?1:0;save();if(P().kmic)asrLoad();return}if(e.target.id!=='r-chg')return;const p=P();p.grade=+e.target.value;p.ses=null;K=null;view='home';msg='';save();render();scrollTo(0,0)});
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const p=P(),v=b.dataset.v,s=p?.ses,q=s?.steps[s.i];
   if(cActs[b.dataset.a]){if(p&&(C||/^talk/.test(b.dataset.a)))cActs[b.dataset.a](v,p);return}
   if(kActs[b.dataset.a]){kActs[b.dataset.a](v,p);return}
   if(gActs[b.dataset.a]){if(G&&!G.over)gActs[b.dataset.a](v);return}
-  ({mic(){listen(micGoals())},rec(){record()},mine(){new Audio(V.url).play().catch(()=>{})},said(){saidIt()},csel(){speak([C.op[C.sel].en.replace('{me}','')])},slow(){speakSlow(v)},speakset(){startSpeak(p)},
-  setmic(){db.mic=v;V={};save();render()},resetmic(){db.mic=null;hush();if(p.ses?.end)p.ses=null;startSpeak(p)},kpar(){K=null;view='kme';msg='';render();scrollTo(0,0)},game(){startGame(p,v)},story(){startStory(p,v)},tell(){say(SB[v].t)},qpeek(){q.peek=1;render()},
+  ({mic(){micMode()==='dev'?devListen():listen(micGoals())},asrgo(){ASR.stop=0;V={};asrLoad();render()},rec(){record()},mine(){new Audio(V.url).play().catch(()=>{})},said(){saidIt()},csel(){speak([C.op[C.sel].en.replace('{me}','')])},slow(){speakSlow(v)},speakset(){startSpeak(p)},
+  setmic(){db.mic=v;V={};save();if(v==='dev')asrLoad();render()},resetmic(){db.mic=null;hush();if(p.ses?.end)p.ses=null;startSpeak(p)},kpar(){K=null;view='kme';msg='';render();scrollTo(0,0)},game(){startGame(p,v)},story(){startStory(p,v)},tell(){say(SB[v].t)},qpeek(){q.peek=1;render()},
   shop(){const i=IT[v];p.items??=[];p.wear??={};p.shopMsg='';if(i[4]&&!p.items.includes(v)){if((p.coins||0)<i[4]){p.shopMsg=`חסרים עוד ${i[4]-(p.coins||0)} מטבעות.`;save();render();return}p.coins-=i[4];p.items.push(v)}p.wear[i[2]]=v;save();render()},
   pick(){db.cur=v;view='home';msg='';save();render()},
   restore(){try{const o=valid(JSON.parse(decodeURIComponent(escape(atob(document.getElementById('r-code').value.trim())))));if(!o)throw 0;db.ps.push(o);db.cur=o.id;view='home';msg='';save();render()}catch(x){msg='הקוד לא תקין. כדאי להעתיק אותו שוב במלואו.';render()}},
@@ -1223,7 +1260,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.d
   copy(){copy(v==='code'?code(p):report(p))},out(){hush();db.cur=null;msg='';save();render()},del(){document.getElementById('sure').hidden=false},nodel(){document.getElementById('sure').hidden=true},
   del2(){db.ps=db.ps.filter(x=>x!==p);db.cur=null;msg='הפרופיל נמחק.';save();render()}})[b.dataset.a]?.()});
 const start=d=>{if(d?.reg)reg=d.reg;if(d?.view)view=d.view;render()};
-render();window.claude?.hot?.ready?.(start);
+render();window.claude?.hot?.ready?.(start);asrProbe();
 // התקנה כאפליקציה: פעיל רק באתר עצמאי עם הקבצים הנלווים
 if(!window.claude&&location.protocol==='https:'&&!/claude/.test(location.hostname)){const add=(rel,href)=>{const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)};add('manifest','manifest.webmanifest');add('apple-touch-icon','icon-180.png');navigator.serviceWorker?.register('sw.js').catch(()=>{})}
 }

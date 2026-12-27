@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אנגלית במסלול אישי</title>
+<meta name="claude:search" content="Hebrew-language English learning app for Israeli students in grades 5 to 12. A student signs up with a first name and grade, takes an adaptive placement test, and gets a personal route of grammar and tense lessons, vocabulary with spaced review, five word games, ten short stories, tense drills and level-up tests. A chameleon companion, coins, streaks and a daily challenge. Bold cobalt and yellow look with a transit-style route of stations. Also: English tutor, אפליקציה ללימוד אנגלית.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1030);--ink:light-dark(#11143a,#f3f4ff);--soft:light-dark(#eceeff,#1b2158);--mute:light-dark(#50557f,#b4b9e6);--blue:#2438e0;--link:light-dark(#2438e0,#a9b4ff);--sun:#ffd60a;--ok:light-dark(#0b6b3a,#7be3a8);--no:light-dark(#b3201d,#ff9d95);--line:light-dark(#c9cdf3,#3a4290)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Rubik,Arial,sans-serif;overflow-x:clip;text-align:start}
+h1,h2,h3{line-height:1.12;margin:0 0 12px;text-wrap:balance}h1{font-size:clamp(32px,6vw,50px);font-weight:800}h2{font-size:26px}h3{font-size:19px}p{margin:0 0 12px}
+.w{max-width:860px;margin-inline:auto;padding-inline:20px}
+.en{direction:ltr;unicode-bidi:isolate}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:8px 18px;cursor:pointer}
+button.go{background:var(--sun);border-color:var(--sun);color:#11143a;font-weight:700}
+button.txt{border:0;background:none;color:var(--link);text-decoration:underline;padding-inline:8px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #ff5a3c;outline-offset:2px}
+input,select,textarea{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:8px 14px}
+label{display:block;font-weight:500;margin-bottom:14px}label input,label select{margin-top:6px;font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero{background:var(--blue);color:#fff;padding-block:30px}
+.hero .txt{color:#fff}
+.sec{padding-block:30px}
+.small{font-size:15px;color:var(--mute)}
+.hero .small{color:#e1e4ff}
+.start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.start svg{width:100%;max-height:330px}
+@media(max-width:560px){.start{grid-template-columns:minmax(0,1fr)}.start svg{max-height:200px}}
+nav{background:var(--blue);border-top:1px solid #5563ee}nav .w{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;padding-inline:8px}
+nav button{border:0;background:none;color:#fff;border-radius:0;border-bottom:4px solid transparent;font-size:clamp(14px,3.8vw,17px);padding-inline:4px}nav button[aria-current]{border-color:var(--sun);font-weight:700}
+.route{list-style:none;margin:0;padding:0;position:relative}
+.route li{position:relative;padding-inline-start:46px;padding-block:7px}
+.route li::before{content:"";position:absolute;inset-inline-start:13px;top:0;bottom:0;width:8px;background:var(--blue)}
+.route li:first-child::before{top:50%}.route li:last-child::before{bottom:50%}
+.route li::after{content:"";position:absolute;inset-inline-start:4px;top:calc(50% - 13px);width:26px;height:26px;border-radius:50%;background:var(--bg);border:5px solid var(--blue)}
+.route li.done::after{background:var(--blue)}.route li.now::after{background:var(--sun)}
+.route button{width:100%;text-align:start;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.route .now button{background:var(--soft);border-color:var(--blue)}
+.route small{color:var(--mute);flex:none;font-size:14px}
+.lv{display:flex;gap:5px;margin:14px 0 6px}.lv i{flex:1;height:12px;border-radius:6px;background:#5563ee}.lv i.on{background:var(--sun)}
+.bar{height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin-bottom:22px}.bar i{display:block;height:100%;background:var(--blue)}
+.q{font-size:clamp(21px,4vw,27px);font-weight:500;line-height:1.35;margin-block:8px 20px;white-space:pre-line}
+.en.q{text-align:left}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));direction:ltr}.opts button{font-size:18px}
+.opts .good{background:var(--ok);color:var(--bg);border-color:var(--ok)}.opts .bad{border-color:var(--no);color:var(--no);text-decoration:line-through}
+.fb{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--soft)}.fb b.g{color:var(--ok)}.fb b.r{color:var(--no)}
+.ex{margin:0 0 10px;padding:12px 16px;background:var(--soft);border-radius:12px}.ex .en{display:block;font-weight:700;text-align:left;font-size:19px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;min-height:56px;padding:4px 0}.tiles.out{border-bottom:3px solid var(--line);margin-bottom:14px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}.nums b{display:block;font-size:38px;line-height:1.1;font-weight:800;color:var(--link)}
+.sk{display:grid;grid-template-columns:90px minmax(0,1fr) 52px;gap:10px;align-items:center;margin-bottom:8px}.sk .bar{margin:0}
+.wl{columns:2 260px;column-gap:28px;padding:0;margin:0;list-style:none}.wl li{break-inside:avoid;display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:7px 0}
+details{margin-top:18px}summary{cursor:pointer;min-height:44px;font-weight:500;padding-block:8px}
+[role=status]:empty{display:none}
+.top{display:flex;gap:16px;align-items:center;justify-content:space-between}.top>div{flex:1}.top svg{flex:none;width:clamp(120px,32vw,200px)}
+.purse{display:flex;gap:18px;font-weight:700;margin-bottom:10px}
+.day{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:8px}.day li{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:12px;align-items:center}.day .bar{margin:0}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(max-width:430px){.games{gap:10px}}
+.games button{min-height:150px;text-align:start;color:#11143a;border:0;border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}.games b{font-size:21px;line-height:1.15}.games svg{width:64px;height:52px}
+.mem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.mem button{min-height:84px;padding:4px;font-size:clamp(13px,3.7vw,18px);overflow-wrap:anywhere}.mem .shut{background:var(--blue);border-color:var(--blue)}.mem .ok{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.two div{display:grid;gap:9px;align-content:start}.two button{min-height:56px}.sel{background:var(--sun)!important;color:#11143a!important;border-color:var(--sun)!important}.miss{border-color:var(--no)!important;color:var(--no)}.gone{visibility:hidden}
+.bub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--blue);border-radius:22px;padding:18px}.bub button{border-radius:60px;min-height:80px;border:0;background:#fff;color:#11143a;font-weight:700;padding:4px;font-size:clamp(14px,4vw,19px);animation:bob 2.6s ease-in-out infinite alternate}.bub button:nth-child(even){animation-delay:-1.3s}.bub .miss{opacity:.45;color:#11143a}
+@keyframes bob{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}.shop button{display:grid;justify-items:center;gap:2px;padding:10px}.shop svg{width:88px}
+.story{font-size:19px;line-height:1.75;text-align:left}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<noscript>כדי להשתמש באפליקציה צריך להפעיל JavaScript.</noscript>
+<script>
+/* ===== תוכן לימודי =====
+ שאלה: "משפט|תשובה נכונה|מסיח|מסיח|מסיח". שאלה בלי מסיחים היא שאלת הקלדה.
+ נושא: id, מיומנות, שם, כללים, דוגמאות [אנגלית, עברית], שאלות */
+const LEVELS=['מתחילים','בסיס','ביניים','מתקדמים','מומחים'];
+const SK={present:'הווה',past:'עבר',future:'עתיד',grammar:'דקדוק',vocab:'אוצר מילים',read:'הבנת הנקרא'};
+const UNITS=[
+[ // רמה 1
+{id:'be',k:'present',n:'הפועל am / is / are',r:['אחרי I כותבים am.','אחרי he, she, it כותבים is.','אחרי we, you, they כותבים are.','בשלילה מוסיפים not. בשאלה הפועל עובר להתחלה.'],e:[['I am happy today','אני שמח היום'],['She is my best friend','היא החברה הכי טובה שלי'],['They are not at home','הם לא בבית']],
+q:['I ___ twelve years old.|am|is|are|be','My brother ___ very tall.|is|am|are|be','We ___ in the same class.|are|is|am|be','___ you ready?|Are|Is|Am|Be','The dogs ___ hungry.|are|is|am|be','It ___ not cold today. (be)|is']},
+{id:'nouns',k:'grammar',n:'a / an ורבים',r:['לפני צליל של עיצור כותבים a, ולפני צליל של תנועה כותבים an.','ברבים מוסיפים בדרך כלל s.','אחרי s, x, ch, sh מוסיפים es.','יש צורות חריגות: child הופך ל-children, man הופך ל-men.'],e:[['I have an apple','יש לי תפוח'],['There are two boxes here','יש כאן שתי קופסאות'],['The children are in the park','הילדים בפארק']],
+q:['I want ___ orange, please.|an|a|two|are','She has ___ new bike.|a|an|two|some','There are three ___ on the table.|books|book|bookes|a book','I have two ___. (watch)|watches','The ___ are playing outside.|children|childs|child|childrens','Five ___ work here. (man)|men']},
+{id:'ps1',k:'present',n:'Present Simple: דברים קבועים',r:['משתמשים בו להרגלים ולעובדות: every day, always, usually.','אחרי he, she, it מוסיפים s לפועל.','אחרי o, ch, sh, ss, x מוסיפים es: go הופך ל-goes.','הפועל have הופך ל-has.'],e:[['I play football every day','אני משחק כדורגל כל יום'],['She likes pizza','היא אוהבת פיצה'],['He goes to school by bus','הוא נוסע לבית הספר באוטובוס']],
+q:['She ___ milk every morning.|drinks|drink|drinking|to drink','They ___ in Haifa.|live|lives|living|is live','My dad ___ TV at night. (watch)|watches','We ___ English at school.|learn|learns|learning|are learn','Dan ___ a cat and a dog.|has|have|having|haves','He ___ to the gym on Mondays. (go)|goes']},
+{id:'was',k:'past',n:'עבר: was / were',r:['בעבר, am ו-is הופכים ל-was.','בעבר, are הופך ל-were.','מילים שמרמזות על עבר: yesterday, last week, two days ago.','שלילה: was not / were not.'],e:[['I was at home yesterday','הייתי בבית אתמול'],['We were tired last night','היינו עייפים אתמול בלילה'],['The film was not good','הסרט לא היה טוב']],
+q:['I ___ at the beach yesterday.|was|were|am|is','They ___ late last Sunday.|were|was|are|is','The test ___ easy last week.|was|were|is|are','___ you at school yesterday?|Were|Was|Are|Is','She ___ sick two days ago. (be)|was','My friends ___ at my party last night. (be)|were']},
+{id:'will1',k:'future',n:'עתיד: will',r:['לעתיד כותבים will ואחריו פועל בצורת הבסיס.','הצורה של will זהה לכל הגופים.','שלילה: will not, או בקיצור won\'t.','מילים שמרמזות על עתיד: tomorrow, next week, soon.'],e:[['I will call you tomorrow','אתקשר אליך מחר'],['She will be ten next month','היא תהיה בת עשר בחודש הבא'],['They will not come today','הם לא יבואו היום']],
+q:['I ___ you tomorrow.|will help|will helps|helped|will helping','He will ___ soon.|come|comes|came|coming','They ___ here next week.|will be|will are|were|be','She ___ not eat meat tomorrow.|will|is|does|was','___ you come to my party next week?|Will|Are|Were|Was','It will ___ sunny tomorrow. (be)|be']}
+],
+[ // רמה 2
+{id:'ps2',k:'present',n:'Present Simple: שאלה ושלילה',r:['שלילה: don\'t או doesn\'t ואחריהם פועל בבסיס.','שאלה: Do או Does בתחילת המשפט.','עם he, she, it משתמשים ב-does, ואז אין s על הפועל.'],e:[['She does not like coffee','היא לא אוהבת קפה'],['Do you speak English','האם אתה מדבר אנגלית?'],['Where does he live','איפה הוא גר?']],
+q:['He ___ like fish.|doesn\'t|don\'t|isn\'t|not','___ they play tennis?|Do|Does|Are|Is','Where ___ your sister work?|does|do|is|are','Does she ___ a car?|have|has|having|had','I ___ understand this question.|don\'t|doesn\'t|am not|isn\'t','We ___ on Saturdays. (not work)|do not work']},
+{id:'pp',k:'present',n:'Present Progressive: עכשיו',r:['מתאר פעולה שקורית עכשיו: now, at the moment, Look!','מבנה: am / is / are ואחריהם פועל עם ing.','כשיש e בסוף הפועל היא נופלת: make הופך ל-making.','לפעמים מכפילים אות: run הופך ל-running.'],e:[['I am doing my homework now','אני עושה שיעורי בית עכשיו'],['They are playing outside','הם משחקים בחוץ'],['He is not sleeping','הוא לא ישן']],
+q:['Look! The baby ___.|is sleeping|sleeps|sleep|are sleeping','We ___ dinner now.|are eating|eat|is eating|eats','What ___ you doing?|are|do|is|does','She is ___ a cake now. (make)|making','I ___ TV at the moment. (not watch)|am not watching','They are ___ in the park now. (run)|running']},
+{id:'past1',k:'past',n:'Past Simple: פעולות בעבר',r:['לפעלים רגילים מוסיפים ed: play הופך ל-played.','אחרי עיצור ו-y כותבים ied: study הופך ל-studied.','פעלים חריגים לומדים בעל פה: go-went, see-saw, buy-bought, eat-ate.','הצורה זהה לכל הגופים.'],e:[['We visited our grandparents last week','ביקרנו את סבא וסבתא בשבוע שעבר'],['I went to bed late','הלכתי לישון מאוחר'],['She bought a new phone','היא קנתה טלפון חדש']],
+q:['They ___ football yesterday.|played|play|plays|playing','I ___ a great film last night. (see)|saw','She ___ to Eilat last summer.|went|goed|goes|go','He ___ for the test yesterday. (study)|studied','We ___ pizza two days ago.|ate|eated|eat|eats','Mum ___ me a present last week. (buy)|bought']},
+{id:'going',k:'future',n:'עתיד: going to',r:['משתמשים בו לתוכנית או לכוונה שכבר החלטנו עליה.','מבנה: am / is / are ואז going to ואז פועל בבסיס.','שלילה: מוסיפים not אחרי am / is / are.'],e:[['I am going to study tonight','אני מתכוון ללמוד הערב'],['She is going to buy a bike','היא מתכוונת לקנות אופניים'],['We are not going to stay','אנחנו לא מתכוונים להישאר']],
+q:['We ___ going to travel next summer.|are|is|will|do','He is going to ___ his room.|clean|cleans|cleaned|cleaning','___ you going to play tomorrow?|Are|Do|Will|Is','I ___ to visit my aunt next week.|am going|going|will going|go','She ___ going to come. She is busy.|isn\'t|doesn\'t|won\'t|don\'t','They are going ___ a film tonight. (watch)|to watch']},
+{id:'some',k:'grammar',n:'some / any / much / many',r:['some מופיע בדרך כלל במשפטי חיוב, ו-any בשלילה וברוב השאלות.','many בא עם דברים שאפשר לספור: many books.','much בא עם דברים שלא סופרים: much water.','a lot of מתאים לשניהם.'],e:[['There is some milk in the fridge','יש קצת חלב במקרר'],['We do not have any eggs','אין לנו ביצים'],['How many friends do you have','כמה חברים יש לך?']],
+q:['There isn\'t ___ bread.|any|some|many|a','I have ___ new games.|some|any|much|a','How ___ students are in your class?|many|much|any|some','How ___ time do we have?|much|many|any|a','There aren\'t ___ chairs in the room.|many|much|some|a','She doesn\'t drink ___ water.|much|many|some|a']}
+],
+[ // רמה 3
+{id:'psp',k:'present',n:'Simple מול Progressive בהווה',r:['Present Simple מתאר הרגל, עובדה או לוח זמנים.','Present Progressive מתאר פעולה שקורית עכשיו או בתקופה זמנית.','פעלי מצב לא באים בדרך כלל עם ing: know, like, want, need, believe.'],e:[['He usually walks but today he is driving','הוא בדרך כלל הולך ברגל, אבל היום הוא נוהג'],['I want a new computer','אני רוצה מחשב חדש'],['She is staying with us this week','היא מתארחת אצלנו השבוע']],
+q:['I ___ the answer now.|know|am knowing|knows|knowing','Be quiet! Dad ___ on the phone.|is talking|talks|talk|are talking','Water ___ at 100°C.|boils|is boiling|boil|boiling','She usually ___ early, but today she is sleeping late.|gets up|is getting up|get up|getting up','They ___ in a hotel this week because of the flood.|are staying|stays|is staying|staying','He ___ some help right now. (need)|needs']},
+{id:'past2',k:'past',n:'Past Simple: שאלה ושלילה',r:['שלילה: didn\'t ואחריו פועל בבסיס.','שאלה: Did, נושא, ואז פועל בבסיס.','אחרי did הפועל חוזר לצורת הבסיס: did not go, לא did not went.','עם was / were לא משתמשים ב-did.'],e:[['I did not see him yesterday','לא ראיתי אותו אתמול'],['Did you finish your project','האם סיימת את הפרויקט?'],['Where did they go','לאן הם הלכו?']],
+q:['She didn\'t ___ the bus.|catch|caught|catches|catching','___ you enjoy the concert last night?|Did|Do|Were|Was','What time ___ they arrive yesterday?|did|do|were|was','Why ___ he angry yesterday?|was|did|were|is','We ___ to the party last night. (not go)|did not go','Where did you ___ those shoes? (buy)|buy']},
+{id:'willgo',k:'future',n:'will מול going to',r:['will מתאים להחלטה של הרגע, להבטחה או להצעה.','going to מתאים לתוכנית שכבר החלטנו עליה.','going to מתאים גם לתחזית לפי סימן שרואים עכשיו.'],e:[['Do not worry I will help you','אל תדאג, אני אעזור לך'],['We are going to move next year','אנחנו עומדים לעבור דירה בשנה הבאה'],['It is going to rain soon','עומד לרדת גשם בקרוב']],
+q:['"The phone is ringing." "I ___ it!"|will get|am going get|get|got','Look at those black clouds! It ___.|is going to rain|will raining|rains|rained','We bought the tickets. We ___ to London in May.|are going to fly|will flying|fly to|flew','I promise I ___ anyone.|won\'t tell|don\'t telling|am not tell|didn\'t tell','Careful! That glass ___ fall!|is going to|will to|going|goes to','"I forgot my pen." "I ___ you mine."|will lend|will lending|lent|am going lend']},
+{id:'comp',k:'grammar',n:'השוואה: bigger, the best',r:['תואר קצר: מוסיפים er להשוואה ו-est ליותר מכולם.','תואר ארוך: more או the most לפני התואר.','חריגים: good-better-best, bad-worse-worst.','אחרי השוואה בין שניים כותבים than.'],e:[['My bag is heavier than yours','התיק שלי כבד יותר משלך'],['This is the most interesting book','זה הספר הכי מעניין'],['Her score was better than mine','הציון שלה היה טוב משלי']],
+q:['An elephant is ___ than a horse. (big)|bigger','This is the ___ day of my life!|best|better|good|most good','Maths is ___ than art for me.|more difficult|difficulter|most difficult|difficult','He is the ___ boy in the class.|tallest|taller|most tall|tall','Today the weather is ___ than yesterday. (bad)|worse','My room is smaller ___ yours.|than|then|from|as']},
+{id:'modal',k:'grammar',n:'can / must / should',r:['can מביע יכולת או רשות, ובעבר משתמשים ב-could.','must מביע חובה, ו-mustn\'t מביע איסור.','should מביע עצה.','אחרי פועל עזר מודאלי בא פועל בבסיס, בלי to ובלי s.'],e:[['You should drink more water','כדאי לך לשתות יותר מים'],['She can speak three languages','היא יודעת לדבר שלוש שפות'],['You must not use your phone here','אסור להשתמש כאן בטלפון']],
+q:['You look ill. You ___ see a doctor.|should|can\'t|shouldn\'t|mustn\'t','He can ___ the guitar.|play|plays|to play|playing','You ___ smoke here. It is forbidden.|mustn\'t|should|must|can','When I was five, I ___ swim.|could|can|must|should','She must ___ her homework tonight.|finish|finishes|to finish|finishing','It is late. We ___ go to bed.|should|shouldn\'t|couldn\'t|mustn\'t']}
+],
+[ // רמה 4
+{id:'pastp',k:'past',n:'Past Progressive מול Past Simple',r:['Past Progressive: was / were ואחריהם פועל עם ing. מתאר פעולה שהייתה באמצע.','Past Simple מתאר פעולה קצרה שקטעה אותה.','while בא בדרך כלל עם הפעולה הארוכה, ו-when עם הקצרה.'],e:[['I was sleeping when you called','ישנתי כשהתקשרת'],['They were driving home at midnight','הם היו בדרך הביתה בנסיעה בחצות'],['She fell while she was running','היא נפלה בזמן שרצה']],
+q:['I ___ a shower when the lights went out.|was having|had|have|am having','While we ___, it started to snow.|were walking|walked to|walk|are walking','She was cooking when the phone ___.|rang|was ringing|rings|ring','What ___ you doing at 8 o\'clock last night?|were|did|was|are','He broke his leg while he ___. (ski)|was skiing','At 6 a.m. yesterday, everyone ___. (sleep)|was sleeping']},
+{id:'perf',k:'present',n:'Present Perfect: ניסיון ותוצאה',r:['מבנה: have / has ואחריהם צורה שלישית: done, seen, eaten.','מתאר ניסיון חיים או פעולה שהתוצאה שלה חשובה עכשיו.','מילים אופייניות: ever, never, just, already, yet, since, for.','since בא עם נקודת התחלה, for בא עם משך זמן.'],e:[['I have never eaten sushi','אף פעם לא אכלתי סושי'],['She has lived here since 2015','היא גרה כאן מאז 2015'],['We have already finished','כבר סיימנו']],
+q:['Have you ever ___ to Italy?|been|be|was|went','She ___ just left.|has|have|is|had been','We have known each other ___ ten years.|for|since|from|ago','He has lived here ___ 2018.|since|for|from|in','I have ___ this film twice. (see)|seen','They haven\'t finished ___.|yet|already|just|ever']},
+{id:'cond1',k:'future',n:'תנאי ראשון: If',r:['מתאר מצב אפשרי בעתיד והתוצאה שלו.','אחרי if כותבים Present Simple, ובחלק השני will ופועל בבסיס.','לא כותבים will מיד אחרי if.','unless פירושו "אלא אם כן".'],e:[['If it rains we will stay home','אם ירד גשם, נישאר בבית'],['She will pass if she studies','היא תעבור אם תלמד'],['You will be late unless you hurry','תאחר אלא אם כן תמהר']],
+q:['If you ___ hard, you will succeed.|work|will work|worked|working','If he misses the bus, he ___ late.|will be|is being|was|would been','We won\'t go unless you ___ with us.|come|will come|came|don\'t come','I will call you when I ___ home.|get|will get|got|getting','If she ___ me, I will help her. (ask)|asks','What will you do if they ___? (not come)|do not come']},
+{id:'passive',k:'grammar',n:'סביל: Passive',r:['משתמשים בו כשהפעולה חשובה יותר ממי שעשה אותה.','בהווה: am / is / are וצורה שלישית.','בעבר: was / were וצורה שלישית.','מציינים את העושה בעזרת by.'],e:[['English is spoken in many countries','אנגלית מדוברת בארצות רבות'],['The letter was written by Tom','המכתב נכתב על ידי טום'],['These cars are made in Japan','המכוניות האלה מיוצרות ביפן']],
+q:['Rice ___ in China.|is grown|grows by|is growing by|grew it','The window ___ yesterday.|was broken|is broken|broke by|were broken','The telephone was invented ___ Bell.|by|from|with|of','These photos ___ in 1990.|were taken|was taken|are take|were took','The rooms are ___ every day. (clean)|cleaned','The book was ___ in 1950. (write)|written']},
+{id:'rel',k:'grammar',n:'משפטי זיקה: who, which, where',r:['who מתייחס לאנשים.','which מתייחס לדברים ולבעלי חיים.','that יכול להחליף who או which במשפט זיקה מגדיר.','where מתייחס למקום, ו-whose מביע שייכות.'],e:[['The girl who won is my sister','הילדה שניצחה היא אחותי'],['This is the house where I grew up','זה הבית שבו גדלתי'],['I know a boy whose father is a pilot','אני מכיר ילד שאבא שלו טייס']],
+q:['The man ___ lives next door is a doctor.|who|which|where|whose','This is the café ___ we first met.|where|which|who|whose','I lost the watch ___ you gave me.|which|who|where|whose','She is the student ___ project won the prize.|whose|who|which|that','People ___ exercise sleep better.|who|which|where|whose','That is the hospital ___ I was born.|where|which|that|who']}
+],
+[ // רמה 5
+{id:'perfs',k:'present',n:'Perfect Simple, Progressive ו-Past Simple',r:['Past Simple מתאים לזמן שהסתיים: yesterday, in 2019.','Present Perfect Simple מדגיש תוצאה או כמות: have written three pages.','Present Perfect Progressive מדגיש משך: have been writing for hours.'],e:[['I have been waiting for two hours','אני מחכה כבר שעתיים'],['She has written four books so far','היא כתבה ארבעה ספרים עד כה'],['We met him in 2019','פגשנו אותו ב-2019']],
+q:['She ___ three emails so far today.|has written|has been writing|wrote it|writes','I\'m tired because I ___ all morning.|have been working|worked it|work|am work','We ___ to Paris in 2016.|went|have been|have gone|had been going','How long ___ you been learning English?|have|are|did|do','It has been ___ since this morning. (rain)|raining','He ___ his keys, so he can\'t get in now.|has lost|has been losing|loses|was losing']},
+{id:'pperf',k:'past',n:'Past Perfect: עבר לפני עבר',r:['מתאר פעולה שקרתה לפני פעולה אחרת בעבר.','מבנה: had וצורה שלישית, לכל הגופים.','מילים אופייניות: by the time, already, before, after.'],e:[['The train had left when we arrived','הרכבת כבר יצאה כשהגענו'],['She was sad because she had lost her dog','היא הייתה עצובה כי איבדה את הכלב שלה'],['I had never flown before that trip','לא טסתי מעולם לפני הטיול ההוא']],
+q:['When I got to the cinema, the film ___.|had already started|has already started|already starts|was already start','She couldn\'t pay because she ___ her wallet at home.|had left|has left|leaves|was left','By the time he was 20, he ___ two books.|had written|has written|writes|was written','I recognised him because I ___ him before.|had met|have met|meet|was met','After they had ___, they went for a walk. (eat)|eaten','He told me that he had ___ the film before. (see)|seen']},
+{id:'fut',k:'future',n:'Future Progressive ו-Future Perfect',r:['Future Progressive: will be ופועל עם ing. מתאר פעולה שתהיה באמצע בזמן מסוים.','Future Perfect: will have וצורה שלישית. מתאר פעולה שתסתיים עד זמן מסוים.','by מרמז בדרך כלל על Future Perfect.'],e:[['This time tomorrow I will be flying','מחר בשעה הזאת אהיה בטיסה'],['She will have finished by noon','היא תסיים עד הצהריים'],['They will have left by then','הם כבר יעזבו עד אז']],
+q:['This time next week we ___ on the beach.|will be lying|will have lain|lie|have lain','By 2030, they ___ the new bridge.|will have built|will be build|build|have built','Don\'t call at 8. I ___ dinner.|will be having|will have had|had|have had','By the end of the year, she will have ___ enough money. (save)|saved','At noon tomorrow he will be ___ an exam. (take)|taking','I will have finished the report ___ Friday.|by|until|since|for']},
+{id:'cond23',k:'grammar',n:'תנאי שני ותנאי שלישי',r:['תנאי שני, מצב דמיוני בהווה: If ו-Past Simple, ובחלק השני would ופועל בבסיס.','תנאי שלישי, מצב בעבר שלא קרה: If ו-Past Perfect, ובחלק השני would have וצורה שלישית.','בתנאי שני מקובל לכתוב If I were you.'],e:[['If I were you I would apologise','במקומך הייתי מתנצל'],['She would travel more if she had money','היא הייתה מטיילת יותר אילו היה לה כסף'],['If we had left earlier we would have arrived on time','אילו יצאנו מוקדם יותר, היינו מגיעים בזמן']],
+q:['If I ___ rich, I would buy an island.|were|am|will be|had been being','If she had studied, she ___ the exam.|would have passed|will pass|would passed|passes','What would you do if you ___ a lion?|saw|see|have seen|will see','If they ___ the map, they wouldn\'t have got lost.|had taken|took|have taken|would take','I would help you if I ___ more time now. (have)|had','If you had called, I would have ___. (come)|come']},
+{id:'rep',k:'grammar',n:'דיבור עקיף: Reported Speech',r:['כשפועל הדיווח בעבר, בדרך כלל חוזרים צעד אחורה בזמן: is הופך ל-was, will הופך ל-would.','משנים גם מילות זמן: tomorrow הופך ל-the next day.','בשאלה עקיפה סדר המילים הוא כמו במשפט רגיל.','בשאלת כן/לא משתמשים ב-if או whether.'],e:[['She said that she was tired','היא אמרה שהיא עייפה'],['He asked where I lived','הוא שאל איפה אני גר'],['They told us that they would come','הם אמרו לנו שיבואו']],
+q:['"I am hungry." → He said that he ___ hungry.|was|will be|be|has','"I will call you." → She said she ___ call me.|would|will|can|shall to','"Where do you live?" → He asked me where ___.|I lived|did I live|do I live|I did live','"Do you like jazz?" → She asked me ___ I liked jazz.|if|that|do|what','He ___ me that he was busy.|told|said|asked to|spoke','"I have finished." → She said that she had ___.|finished|finish|finishing|finishes']}
+]];
+// מילים: אנגלית|עברית|משפט לדוגמה
+const WORDS=[
+`friend|חבר/ה|My friend lives near me.
+house|בית|Our house is small.
+water|מים|I drink water every day.
+school|בית ספר|The school is big.
+family|משפחה|My family is at home.
+morning|בוקר|I run in the morning.
+book|ספר|This book is good.
+happy|שמח|She is very happy.
+big|גדול|They have a big dog.
+small|קטן|It is a small room.
+open|לפתוח|Please open the door.
+close|לסגור|Close the window, please.
+eat|לאכול|We eat lunch at one.
+sleep|לישון|Babies sleep a lot.
+read|לקרוא|I read before bed.
+write|לכתוב|Write your name here.
+teacher|מורה|Our teacher is nice.
+kitchen|מטבח|Mum is in the kitchen.
+street|רחוב|The street is quiet.
+weather|מזג אוויר|The weather is nice today.
+summer|קיץ|Summer is hot in Israel.
+winter|חורף|It rains in winter.
+yesterday|אתמול|I was home yesterday.
+tomorrow|מחר|I will see you tomorrow.
+always|תמיד|He is always late.
+never|אף פעם|I never drink coffee.
+beautiful|יפה|What a beautiful flower!
+hungry|רעב|I am hungry now.
+listen|להקשיב|Listen to this song.
+question|שאלה|I have a question.`,
+`arrive|להגיע|We arrive at eight.
+borrow|לשאול (לקחת בהשאלה)|Can I borrow your pen?
+choose|לבחור|Choose one answer.
+dangerous|מסוכן|This road is dangerous.
+decide|להחליט|We must decide today.
+different|שונה|We have different ideas.
+early|מוקדם|She wakes up early.
+enough|מספיק|We have enough food.
+explain|להסביר|Please explain the rule.
+famous|מפורסם|He is a famous singer.
+forget|לשכוח|Don't forget your keys.
+health|בריאות|Sport is good for your health.
+important|חשוב|Sleep is important.
+invite|להזמין|I want to invite you.
+journey|מסע|It was a long journey.
+learn|ללמוד|We learn new words.
+mistake|טעות|Everyone makes a mistake sometimes.
+neighbour|שכן/ה|My neighbour has a cat.
+noise|רעש|What is that noise?
+opinion|דעה|What is your opinion?
+prepare|להכין|We prepare dinner together.
+quiet|שקט|The library is quiet.
+remember|לזכור|I remember your name.
+save|לשמור / לחסוך|I save money every month.
+spend|לבלות / להוציא כסף|They spend time together.
+strange|מוזר|I heard a strange story.
+suddenly|פתאום|Suddenly, the door opened.
+together|ביחד|Let's work together.
+useful|שימושי|This app is useful.
+worried|מודאג|Mum is worried about you.`,
+`achieve|להשיג|You can achieve your goals.
+advice|עצה|She gave me good advice.
+although|למרות ש|Although it rained, we went out.
+argue|להתווכח|They argue about money.
+available|זמין|The room is available.
+avoid|להימנע|Try to avoid sugar.
+behaviour|התנהגות|His behaviour was polite.
+career|קריירה|She started her career in music.
+compare|להשוות|Compare the two pictures.
+confident|בטוח בעצמו|He is a confident speaker.
+disappointed|מאוכזב|I was disappointed with the film.
+discover|לגלות|Scientists discover new planets.
+encourage|לעודד|Teachers encourage their students.
+environment|סביבה|We must protect the environment.
+especially|במיוחד|I love fruit, especially mango.
+experience|ניסיון / חוויה|It was a great experience.
+improve|לשפר|I want to improve my English.
+increase|לגדול / להגדיל|Prices increase every year.
+influence|השפעה|Friends have a big influence.
+knowledge|ידע|Reading gives you knowledge.
+necessary|נחוץ|It is necessary to sleep.
+opportunity|הזדמנות|This is a great opportunity.
+ordinary|רגיל|It was an ordinary day.
+prevent|למנוע|Helmets prevent injuries.
+recently|לאחרונה|I saw her recently.
+reduce|להפחית|We should reduce waste.
+responsible|אחראי|She is a responsible student.
+solution|פתרון|We found a solution.
+succeed|להצליח|You will succeed one day.
+volunteer|להתנדב / מתנדב|I volunteer at a shelter.`,
+`abandon|לנטוש|They had to abandon the ship.
+accurate|מדויק|The report is accurate.
+affect|להשפיע על|Stress can affect your sleep.
+approach|גישה|We need a new approach.
+assume|להניח|Don't assume that it is easy.
+attitude|יחס / גישה|He has a positive attitude.
+benefit|יתרון / תועלת|The main benefit is speed.
+challenge|אתגר|This task is a real challenge.
+claim|לטעון|They claim that it works.
+consequence|תוצאה / השלכה|Every choice has a consequence.
+consider|לשקול|Please consider my offer.
+contribute|לתרום|Everyone can contribute ideas.
+convince|לשכנע|I tried to convince her.
+crucial|מכריע|Timing is crucial here.
+decline|ירידה|There was a decline in sales.
+demand|דרישה / ביקוש|Demand for water is growing.
+despite|למרות|Despite the rain, we played.
+evidence|ראיות|There is no evidence for that.
+expand|להרחיב|The company wants to expand.
+generation|דור|My generation grew up online.
+hesitate|להסס|Don't hesitate to ask.
+independent|עצמאי|She is very independent.
+majority|רוב|The majority voted yes.
+obvious|ברור / מובן מאליו|The answer is obvious.
+participate|להשתתף|All students can participate.
+purpose|מטרה|What is the purpose of this?
+reliable|אמין|This is a reliable source.
+significant|משמעותי|We saw a significant change.
+source|מקור|Name your source.
+threat|איום|Pollution is a serious threat.`,
+`acknowledge|להכיר ב|He refused to acknowledge the problem.
+adequate|מספק / הולם|We need adequate funding.
+ambiguous|דו-משמעי|The question was ambiguous.
+bias|הטיה|The article shows clear bias.
+coherent|קוהרנטי / עקבי|Write a coherent essay.
+comprehensive|מקיף|It is a comprehensive guide.
+controversial|שנוי במחלוקת|It was a controversial decision.
+diminish|להתמעט / להפחית|The pain will diminish slowly.
+distinguish|להבחין|Can you distinguish fact from opinion?
+emerge|לצוץ / להתגלות|New problems may emerge.
+emphasise|להדגיש|I want to emphasise this point.
+enhance|לשפר / להעצים|Music can enhance your mood.
+evaluate|להעריך|We must evaluate the results.
+exaggerate|להגזים|He tends to exaggerate.
+furthermore|יתר על כן|Furthermore, it saves money.
+hypothesis|השערה|The hypothesis was wrong.
+imply|לרמוז|Do you imply that I lied?
+inevitable|בלתי נמנע|Change is inevitable.
+insight|תובנה|The book offers real insight.
+justify|להצדיק|You need to justify your answer.
+nevertheless|בכל זאת|Nevertheless, she kept trying.
+perceive|לתפוס / לחוש|People perceive colours differently.
+persistent|מתמיד / עיקש|She is a persistent worker.
+reluctant|מסויג / לא נלהב|He was reluctant to speak.
+resilient|בעל חוסן|Children are often resilient.
+substantial|ניכר|They made a substantial profit.
+thorough|יסודי|The police did a thorough search.
+undermine|לערער|Lies undermine trust.
+vulnerable|פגיע|Older people are more vulnerable.
+widespread|נפוץ|The problem is widespread.`
+].map((s,l)=>s.split('\n').map(x=>{const[w,h,e]=x.split('|');return{w,h,e,l}}));
+// מבחן רמה: לכל רמה שתי גרסאות בסדר הווה, עבר, עתיד, דקדוק, אוצר מילים
+const TEST=[
+[['He ___ my cousin.|is|am|are|be','We ___ at the zoo last Friday.|were|was|are|is','She will ___ dinner tomorrow.|cook|cooks|cooked|cooking','I saw ___ elephant.|an|a|two|many','You sleep in a ___.|bed|spoon|cloud|shoe'],
+ ['My sister ___ apples.|likes|like|liking|are like','The weather ___ bad yesterday.|was|were|is|are','They ___ visit us next week.|will|are|did|were','There are four ___ in the kitchen.|glasses|glass|a glass|glassies','You read a ___.|book|chair|sandwich|river']],
+[['She ___ eat meat.|doesn\'t|don\'t|isn\'t|not','He ___ a letter last night.|wrote|writed|writes|write','They ___ going to buy a house next year.|are|is|will|do','How ___ sugar do you want?|much|many|any|few','If you can\'t hear me because people shout, there is a lot of ___.|noise|health|opinion|journey'],
+ ['Listen! Someone ___.|is singing|sings|sing|are singing','We ___ a new car last month.|bought|buyed|buy|buys','I ___ going to clean my room tonight.|am|will|do|is','There isn\'t ___ juice left.|any|some|many|a','To take something for a short time and give it back is to ___.|borrow|invite|forget|decide']],
+[['I ___ what you mean.|understand|am understanding|understands|understanding','They didn\'t ___ the match.|win|won|wins|winning','"It\'s hot in here." "I ___ the window."|will open|am going open|opened|opening','This car is ___ than that one.|more expensive|expensiver|most expensive|expensive','A good chance to do something is an ___.|opportunity|environment|advice|influence'],
+ ['He normally ___ to work, but today he is walking.|drives|is driving|drive|driving','Why ___ you leave so early yesterday?|did|do|were|was','She has a plan: she ___ medicine.|is going to study|will studying|studies to|studied','You ___ wear a seat belt. It\'s the law.|must|could|mustn\'t|can\'t','To make something better is to ___ it.|improve|avoid|prevent|reduce']],
+[['I ___ never been to Spain.|have|has|am|did','She ___ when the alarm went off.|was sleeping|slept to|sleeps|has slept','If it ___ tomorrow, we will cancel the trip.|snows|will snow|snowed|snowing','This castle ___ in 1200.|was built|built|is built|has build','Something you can trust is ___.|reliable|obvious|independent|crucial'],
+ ['He has worked here ___ 2010.|since|for|from|during','While I ___ TV, my brother broke a vase.|was watching|watched to|am watching|have watched','You won\'t pass unless you ___.|study|will study|studied|don\'t study','That\'s the boy ___ sister is an actress.|whose|who|which|where','To make someone believe something is to ___ them.|convince|abandon|hesitate|assume']],
+[['Sorry I\'m late. How long ___?|have you been waiting|do you wait|are you waited|did you waiting','By the time we arrived, they ___.|had gone|have gone|go|are gone','By next June I ___ school.|will have finished|will be finish|finish|have finished','If I had known, I ___ you.|would have told|will tell|would told|had told','A decision that many people disagree about is ___.|controversial|thorough|adequate|coherent'],
+ ['She ___ five books since 2010.|has written|has been writing|wrote it|writes','He was nervous because he ___ before.|had never flown|has never flown|never flies|was never fly','This time tomorrow, I ___ over the ocean.|will be flying|will have flown|fly|have flown','She asked me where ___.|I worked|did I work|do I work|worked I','Something that is certain to happen is ___.|inevitable|ambiguous|reluctant|vulnerable']]
+];
+// פעלים לתרגול זמנים: בסיס, גוף שלישי, עבר, צורה שלישית, ing, המשך המשפט
+const VERBS='play plays played played playing football|go goes went gone going to the park|eat eats ate eaten eating pasta|write writes wrote written writing a story|watch watches watched watched watching a film|study studies studied studied studying maths|drink drinks drank drunk drinking juice|take takes took taken taking the bus|make makes made made making a cake|help helps helped helped helping Dad|buy buys bought bought buying vegetables|sing sings sang sung singing a song|clean cleans cleaned cleaned cleaning the house|meet meets met met meeting some friends|swim swims swam swum swimming in the pool|draw draws drew drawn drawing a picture'.split('|').map(s=>{const[b,s3,p,pp,ing,...o]=s.split(' ');return{b,s3,p,pp,ing,o:o.join(' ')}});
+const SUBJ=[['I','am','was','have',0],['You','are','were','have',0],['She','is','was','has',1],['He','is','was','has',1],['We','are','were','have',0],['They','are','were','have',0],['Maya','is','was','has',1],['My friends','are','were','have',0]];
+const TENSES=[
+{id:'ps',k:'present',l:0,n:'Present Simple',t:['every day','every week'],f:(s,v,x)=>x?(s[4]?'does not ':'do not ')+v.b:s[4]?v.s3:v.b,h:'הרגל קבוע: אחרי he, she, it מוסיפים s. בשלילה: do not / does not.'},
+{id:'pp',k:'present',l:1,n:'Present Progressive',t:['now','at the moment'],f:(s,v,x)=>s[1]+(x?' not ':' ')+v.ing,h:'עכשיו: am / is / are ופועל עם ing.'},
+{id:'pf',k:'present',l:3,n:'Present Perfect',t:['many times before'],f:(s,v,x)=>s[3]+(x?' not ':' ')+v.pp,pos:1,h:'ניסיון: have / has וצורה שלישית.'},
+{id:'pa',k:'past',l:0,n:'Past Simple',t:['yesterday','last week'],f:(s,v,x)=>x?'did not '+v.b:v.p,h:'פעולה שהסתיימה: ed או צורה חריגה. בשלילה: did not ופועל בבסיס.'},
+{id:'pg',k:'past',l:3,n:'Past Progressive',t:['at 8 o\'clock last night'],f:(s,v,x)=>s[2]+(x?' not ':' ')+v.ing,h:'באמצע פעולה בעבר: was / were ופועל עם ing.'},
+{id:'wi',k:'future',l:0,n:'עתיד עם will',t:['tomorrow','next week'],f:(s,v,x)=>'will '+(x?'not ':'')+v.b,h:'will ופועל בבסיס, זהה לכל הגופים.'},
+{id:'gt',k:'future',l:1,n:'עתיד עם going to',t:['tomorrow','tonight'],f:(s,v,x)=>s[1]+(x?' not':'')+' going to '+v.b,h:'am / is / are, אחריהם going to ופועל בבסיס.'},
+{id:'fp',k:'future',l:4,n:'Future Progressive',t:['at this time tomorrow'],f:(s,v,x)=>'will '+(x?'not ':'')+'be '+v.ing,h:'will be ופועל עם ing.'}];
+
+// סיפורים: רמה, שם, טקסט, מילון, שאלות באותו פורמט
+const STORIES=[
+{id:'s1',l:0,n:'The Lost Hat',he:'הכובע האבוד',t:'Dana has a red hat. She loves her hat. Today she is sad. The hat is not in her room. It is not in the kitchen. Dana goes to the garden. Her dog Rexi is there. Rexi is on the red hat! He is sleeping. Dana is happy and she laughs.',g:'garden=גינה, laughs=צוחקת',q:['What colour is the hat?|Red|Blue|Green|Black','Where is the hat?|In the garden|In the kitchen|In her room|At school','What is Rexi doing?|Sleeping|Eating|Running|Swimming']},
+{id:'s2',l:0,n:'A Day at the Beach',he:'יום בים',t:'It is a hot day. Tom and his sister Mia are at the beach. Tom likes the water. Mia does not like the water. She makes a big castle from sand. At one o\'clock they eat sandwiches. A bird comes and takes Tom\'s sandwich! Mia gives him half of her sandwich.',g:'castle=ארמון, sand=חול, half=חצי',q:['What is the weather like?|Hot|Cold|Rainy|Snowy','What does Mia make?|A castle|A sandwich|A boat|A hat','Who takes the sandwich?|A bird|A dog|Mia|A man']},
+{id:'s3',l:1,n:'The Wrong Bus',he:'האוטובוס הלא נכון',t:'Yesterday Noam wanted to visit his grandmother. He got on the bus and listened to music. After twenty minutes he looked out of the window. He did not know the street! He was on the wrong bus. The driver was kind. She stopped the bus and showed Noam the right one. When he arrived, his grandmother said, "You are late, but the soup is still hot."',g:'wrong=לא נכון, kind=אדיב, still=עדיין',q:['Who did Noam want to visit?|His grandmother|His teacher|His friend|The driver','What was the problem?|He was on the wrong bus|He lost his phone|The bus stopped working|The soup was cold','Who helped Noam?|The driver|His grandmother|A policeman|His sister']},
+{id:'s4',l:1,n:'The Quiet New Student',he:'התלמידה החדשה והשקטה',t:'Lina is new in our class. In the first week she did not speak much. On Thursday our teacher brought a guitar to school. "Can anyone play?" he asked. Lina put up her hand. She played a beautiful song and everyone was quiet. Now three students are going to learn guitar with her. Lina smiles a lot these days.',g:'brought=הביא, put up her hand=הצביעה',q:['When did the teacher bring the guitar?|On Thursday|On Monday|Last year|Every day','What did Lina do?|She played a song|She wrote a story|She left the class|She bought a guitar','How many students are going to learn with her?|Three|Two|Ten|One']},
+{id:'s5',l:2,n:'The Phone in the River',he:'הטלפון בנהר',t:'Amit was taking a photo on a bridge when his phone fell into the river. He was angry, because the phone was only a week old. A boy who was fishing nearby said, "Wait!" He used his net and pulled the phone out. Surprisingly, it still worked. Amit wanted to pay him, but the boy refused. "Just send me the photo," he said. It was the best picture Amit had ever taken.',g:'bridge=גשר, net=רשת, refused=סירב',q:['Where was Amit when he dropped the phone?|On a bridge|In a boat|At home|On a bus','How did the boy get the phone?|With a net|With his hands|With a stick|He swam','What did the boy ask for?|The photo|Money|The phone|A new net']},
+{id:'s6',l:2,n:'One Week Without Screens',he:'שבוע בלי מסכים',t:'Last month our family tried an experiment: one week without screens. The first day was the hardest. My brother said it was the worst idea ever. On the third day we found an old board game and played until midnight. By the weekend, we were cooking together and talking more than usual. We use our phones again now, but every Tuesday is still a screen-free evening.',g:'experiment=ניסוי, board game=משחק קופסה, usual=הרגיל',q:['Which day was the hardest?|The first|The third|Tuesday|The last','What did they do on the third day?|Played a board game|Watched a film|Went on a trip|Bought a phone','What happens every Tuesday now?|An evening without screens|A cooking lesson|A family trip|A phone game']},
+{id:'s7',l:3,n:'The Library at Midnight',he:'הספרייה בחצות',t:'Maya had fallen asleep behind the last shelf, and when she woke up the library was locked. Instead of panicking, she explored. In a small back room she discovered a box of letters which had been written by soldiers seventy years earlier. None of them had ever been sent. In the morning, the librarian found her still reading. Since then, the two of them have returned eleven letters to the families they were meant for.',g:'shelf=מדף, soldiers=חיילים, meant for=יועדו ל',q:['Why was Maya in the library at night?|She fell asleep there|She worked there|She broke in|She was hiding a letter','What was special about the letters?|They had never been sent|They were written by Maya|They were empty|They were new','What have Maya and the librarian done since then?|Returned letters to families|Sold the letters|Closed the library|Written a novel']},
+{id:'s8',l:3,n:'If the Bees Disappear',he:'אם הדבורים ייעלמו',t:'Many of the fruits and vegetables we eat depend on insects such as bees. As bees fly between flowers, they carry pollen, which allows plants to produce fruit. In some regions bee populations have declined because of pesticides, disease and the loss of wild flowers. If this continues, some foods will become rarer and more expensive. However, small actions can help: even a balcony with a few flowers provides food for bees.',g:'pollen=אבקת פרחים, pesticides=חומרי הדברה, rarer=נדיר יותר',q:['What do bees carry between flowers?|Pollen|Water|Fruit|Seeds','Which is NOT given as a reason for the decline?|Tourism|Pesticides|Disease|Loss of wild flowers','What does the writer suggest?|Planting flowers|Eating less fruit|Buying honey|Avoiding insects']},
+{id:'s9',l:4,n:'The Interview',he:'הריאיון',t:'By the time Yael reached the building, she had rehearsed her answers so often that they no longer sounded like her own. The interviewer, however, asked nothing she had prepared for. "Tell me about something you failed at," he said. She hesitated, then described the café she had opened and closed within a year. Had she stuck to her script, she would have hidden it. A week later she was told that it was precisely this answer that had set her apart.',g:'rehearsed=תרגלה, script=תסריט, set her apart=ייחד אותה',q:['How were the questions different from what she expected?|She had not prepared for them|They were too easy|They were about her family|They were in writing','What had Yael failed at?|Running a café|Passing an exam|Finding the building|Writing a script','Why did she stand out?|Her honest answer|Her careful preparation|Her long experience|Her early arrival']},
+{id:'s10',l:4,n:'Can We Trust Our Memory?',he:'האם אפשר לסמוך על הזיכרון?',t:'We tend to think of memory as a recording, yet psychologists describe it as closer to a reconstruction. Each time we recall an event, we rebuild it, and details may be altered in the process. In well-known experiments, simply changing one word in a question influenced what witnesses claimed to have seen. This does not imply that memory is worthless. It does suggest, however, that confidence is not the same as accuracy.',g:'reconstruction=שחזור, altered=משתנים, witnesses=עדים',q:['How do psychologists describe memory?|As a reconstruction|As a recording|As worthless|As a photograph','What influenced the witnesses?|One word in a question|A photograph|Lack of sleep|Their age','What is the main point?|Being sure does not mean being right|Memory is useless|Witnesses usually lie|Recordings are inaccurate']}
+];
+</script>
+<script>
+{
+const KEY='english-route-v1',app=document.getElementById('app');
+const U=UNITS.flatMap((a,l)=>a.map(u=>Object.assign(u,{l})));const UB=Object.fromEntries(U.map(u=>[u.id,u]));
+const W=WORDS.flat(),WB=Object.fromEntries(W.map(w=>[w.w,w]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// עוטף קטעי אנגלית בתוך טקסט עברי
+const mix=s=>String(s).split(/([A-Za-z][A-Za-z0-9'’]*(?:(?:\s*[\/\-]\s*|,?\s+)[A-Za-z][A-Za-z0-9'’]*)*)/).map((x,i)=>i%2?`<bdi class="en" lang="en">${esc(x)}</bdi>`:esc(x)).join('');
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const day=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const norm=s=>s.toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.!?,;:"]/g,' ').replace(/\bcan't\b|\bcannot\b/g,'can not').replace(/\bwon't\b/g,'will not').replace(/n't\b/g,' not').replace(/'re\b/g,' are').replace(/'ll\b/g,' will').replace(/'ve\b/g,' have').replace(/'m\b/g,' am').replace(/'s\b/g,' is').replace(/\s+/g,' ').trim();
+let db={ps:[],cur:null},stored=true;
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.ps))db=x}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db));stored=true}catch(e){stored=false}};
+let view='home',reg={name:'',grade:'',len:'6'},msg='';
+const P=()=>db.ps.find(p=>p.id===db.cur);
+const parse=(s,x)=>{const[p,a,...o]=s.split('|');return Object.assign({t:'q',p,a,o:o.length?shuf([a,...o]):null},x)};
+const uq=(id,i,x)=>parse(UB[id].q[i],{id:id+'.'+i,hint:UB[id].r.join('\n'),k:UB[id].k,...x});
+
+/* ---- מבחן רמה ---- */
+const block=(l,f)=>TEST[l][f].map((s,i)=>parse(s,{k:Object.keys(SK)[i],l,test:1}));
+function startPlace(p){const l=Math.min(4,Math.max(0,((p.grade-5)/2)|0));p.ses={kind:'place',steps:block(l,0),i:0,tried:{},lv:l};open()}
+function nextPlace(p){const s=p.ses,l=s.lv,ok=s.steps.filter(q=>q.l===l&&q.ok).length;s.tried[l]=ok;
+  const n=ok>=4?l+1:l-1;
+  if(n>=0&&n<=4&&s.tried[n]==null){s.lv=n;s.steps.push(...block(n,0));return true}
+  let lv=0;while(lv<4&&(s.tried[lv]==null?Object.keys(s.tried).some(x=>x>lv):s.tried[lv]>=4))lv++;
+  p.level=lv;p.first??=lv;
+  p.skills={};for(const k in SK){const q=s.steps.filter(x=>x.k===k&&x.l<=lv);p.skills[k]=[q.filter(x=>x.ok).length,q.length]}
+  p.placed=day();return false}
+/* ---- תוכנית אישית: המיומנויות החלשות קודם ---- */
+const mastered=(p,id)=>(p.units[id]?.best||0)>=.7;
+const rate=(p,k)=>{const x=p.skills?.[k];return x&&x[1]?x[0]/x[1]:0};
+const plan=p=>[...UNITS[p.level]].sort((a,b)=>rate(p,a.k)-rate(p,b.k));
+const nextUnit=p=>plan(p).find(u=>!mastered(p,u.id));
+const due=p=>Object.keys(p.words).filter(w=>WB[w]&&p.words[w].due<=day());
+const wordQ=(p,w,x)=>{const o=WB[w],b=p.words[w]?.b||0;
+  if(b>=3)return{t:'q',p:o.h+'\nאות ראשונה: '+w[0],he:1,a:w,o:null,w,k:'vocab',hint:o.e.replace(new RegExp(w,'i'),'_____'),...x};
+  const others=shuf(WORDS[o.l].filter(z=>z.w!==w)).slice(0,3);
+  return b%2?{t:'q',p:o.h,he:1,a:w,o:shuf([w,...others.map(z=>z.w)]),w,k:'vocab',hint:o.e.replace(new RegExp(w,'i'),'_____'),...x}
+  :{t:'q',p:w,a:o.h,o:shuf([o.h,...others.map(z=>z.h)]),w,k:'vocab',hint:o.e,...x}};
+const newWords=(p,n)=>WORDS[p.level].filter(o=>!p.words[o.w]).slice(0,n);
+const order=(e,x)=>({t:'order',a:e[0],p:e[1],pool:shuf(e[0].split(' ')),out:[],k:'grammar',...x});
+function startLesson(p,id){const u=UB[id],n=+p.len,st=[];
+  for(const m of p.miss.slice(0,2)){const[a,b]=m.split('.');if(UB[a]?.q[b])st.push(uq(a,b,{part:'חזרה'}))}
+  for(const w of due(p).slice(0,3))st.push(wordQ(p,w,{part:'חזרה'}));
+  st.push({t:'teach',u:id,part:'הסבר'});
+  for(const i of shuf([...Array(u.q.length).keys()]).slice(0,n))st.push(uq(id,i,{part:'תרגול',main:1}));
+  const nw=newWords(p,n===4?3:5);for(const o of nw)st.push({t:'card',w:o.w,part:'מילים חדשות'});
+  for(const o of shuf(nw))st.push(wordQ({words:{}},o.w,{part:'מילים חדשות'}));
+  if(canSay)for(const o of shuf(nw).slice(0,2))st.push({...wordQ({words:{}},o.w),part:'הקשבה',listen:1});
+  for(const e of shuf(u.e).slice(0,2))st.push(order(e,{part:'בניית משפט',hint:u.r.join('\n')}));
+  p.ses={kind:'lesson',u:id,steps:st,i:0};open()}
+function drillQ(p,k){const t=pick(TENSES.filter(t=>t.l<=p.level&&(!k||t.k===k))),s=pick(SUBJ),v=pick(VERBS),x=!t.pos&&Math.random()<.35;
+  return{t:'q',p:`${s[0]} ___ ${v.o} ${pick(t.t)}. (${x?'not ':''}${v.b})`,a:t.f(s,v,x),o:null,tag:t.n,hint:t.h,k:t.k,part:'תרגול זמנים'}}
+function startDrill(p,k){p.ses={kind:'drill',dk:k,steps:Array.from({length:10},()=>drillQ(p,k)),i:0};open()}
+function startWords(p){const d=shuf(due(p)).slice(0,10),nw=newWords(p,Math.max(0,Math.min(5,10-d.length)));
+  p.ses={kind:'words',steps:[...d.map(w=>wordQ(p,w,{part:'חזרה על מילים'})),...nw.map(o=>({t:'card',w:o.w,part:'מילים חדשות'})),...shuf(nw).map(o=>wordQ({words:{}},o.w,{part:'מילים חדשות'}))],i:0};
+  if(!p.ses.steps.length){p.ses=null;msg='אין כרגע מילים לחזרה. אפשר לחזור מחר.';render();return}open()}
+function startLevel(p){const l=p.level,own=UNITS[l].map(u=>uq(u.id,Math.random()*6|0,{test:1,part:'מבחן עלייה'}));
+  p.ses={kind:'level',steps:shuf([...block(l,1).map(q=>({...q,part:'מבחן עלייה'})),...own]),i:0};open()}
+function open(){view='ses';msg='';save();render();scrollTo(0,0)}
+
+/* ---- מטבעות, יעד יומי ודמות ---- */
+const week=()=>Math.floor((day()+4)/7); // השבוע מתחיל ביום ראשון
+const today=p=>{if(p.day?.d!==day())p.day={d:day(),ok:0,les:0,game:0,paid:0};return p.day};
+const pts=p=>p.wk?.w===week()?p.wk.n:0;
+function give(p,n){p.coins=(p.coins||0)+n;p.wk={w:week(),n:pts(p)+n}}
+const GOALS=[['ok',15,'תשובות נכונות'],['les',1,'שיעור או סיפור'],['game',1,'משחק מילים']];
+function bump(p,k){const t=today(p);t[k]++;if(!t.paid&&GOALS.every(([k,n])=>t[k]>=n)){t.paid=1;give(p,30)}}
+function mark(p){if(p.last!==day()){p.streak=p.last===day()-1?p.streak+1:1;p.last=day()}}
+const ITEMS=[['c1','ירוק','c','#35b56a',0],['c2','כתום','c','#ff8a3c',40],['c3','ורוד','c','#ff6fae',40],['c4','טורקיז','c','#19b5c9',60],['c5','זהב','c','#f0b400',150],['a0','בלי אביזר','a','',0],['a1','כובע מצחייה','a','<path d="M34 50Q42 22 76 34L84 54Z" fill="#ff5a3c"/><path d="M12 52Q24 42 38 48L84 54L82 60L36 56Z" fill="#c93a20"/>',60],['a2','משקפי שמש','a','<path d="M20 74H74" stroke="#11143a" stroke-width="5"/><rect x="32" y="66" width="30" height="22" rx="8" fill="#11143a"/><path d="M38 71l8 0" stroke="#fff" stroke-width="3"/>',80],['a3','אוזניות','a','<path d="M42 50Q78 16 88 74" fill="none" stroke="#11143a" stroke-width="7"/><rect x="77" y="66" width="20" height="28" rx="9" fill="#ff5a3c"/>',100],['a4','כתר','a','<path d="M36 52L34 22L50 36L62 16L72 36L88 28L82 56Z" fill="#ffd60a" stroke="#c79a00" stroke-width="3" stroke-linejoin="round"/>',200]];
+const IT=Object.fromEntries(ITEMS.map(i=>[i[0],i]));
+const ziggy=(c,a)=>{const k=IT[c]?.[3]||'#35b56a';return`<svg viewBox="0 0 210 165" role="img" aria-label="זיגי הזיקית"><path d="M4 146Q100 134 206 148" stroke="#8a5a34" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M150 104Q198 116 198 82Q196 58 174 62Q158 68 166 84Q176 92 182 80" fill="none" stroke="${k}" stroke-width="12" stroke-linecap="round"/><path d="M92 108L84 138M136 108L146 138" stroke="${k}" stroke-width="13" stroke-linecap="round"/><path d="M50 92Q64 48 112 50Q162 54 162 98Q160 122 118 120H76Q48 118 50 92Z" fill="${k}"/><path d="M76 118Q120 126 158 104Q152 121 118 120Z" fill="#000" opacity=".16"/><path d="M106 54Q98 74 108 96M126 56Q118 76 128 100M145 66Q138 82 146 98" stroke="#fff" opacity=".45" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M12 90Q16 58 46 54Q70 30 92 40Q92 78 74 104Q56 116 32 110Q12 106 12 90Z" fill="${k}"/><path d="M20 98Q38 108 58 98" fill="none" stroke="#11143a" stroke-width="4" stroke-linecap="round"/><circle cx="47" cy="76" r="16" fill="#fff"/><circle cx="43" cy="77" r="8" fill="#11143a"/><circle cx="40" cy="74" r="2.6" fill="#fff"/>${IT[a]?.[2]==='a'?IT[a][3]:''}</svg>`};
+const zig=p=>ziggy(p.wear?.c||'c1',p.wear?.a||'a0');
+const purse=p=>`<div class="purse"><span>${p.coins||0} מטבעות</span><span>רצף: ${p.last>=day()-1?p.streak:0} ימים</span></div>`;
+const vDay=p=>{const t=today(p);return`<h2>האתגר היומי</h2><ul class="day">${GOALS.map(([k,n,l])=>`<li><span>${l}</span><div class="bar"><i style="width:${Math.min(100,t[k]/n*100)}%"></i></div><b>${Math.min(n,t[k])}/${n}</b></li>`).join('')}</ul><p class="small" style="margin-bottom:30px">${t.paid?'האתגר הושלם וקיבלת 30 מטבעות. מחר מחכה אתגר חדש.':'השלמת האתגר שווה 30 מטבעות.'}</p>`};
+/* ---- סיפורים ---- */
+const SB=Object.fromEntries(STORIES.map(x=>[x.id,x]));
+function startStory(p,id){p.ses={kind:'story',st:id,steps:[{t:'read',st:id,part:'סיפור'},...SB[id].q.map(q=>parse(q,{k:'read',st:id,part:'שאלות על הסיפור',hint:'התשובה נמצאת בסיפור. כדאי לקרוא אותו שוב.'}))],i:0};open()}
+const vStories=p=>head(p,'<h1>סיפורים קצרים</h1><p>קוראים, מקשיבים ועונים על שלוש שאלות.</p>')+`<div class="w sec">${LEVELS.map((_,l)=>l).filter(l=>l<=p.level).reverse().map(l=>`<h2>${lvName(l)}</h2><div class="games" style="margin-bottom:28px">${STORIES.filter(x=>x.l===l).map((x,i)=>`<button data-a="story" data-v="${x.id}" style="background:${i%2?'#b9c1ff':'#ffd60a'}"><b class="en" lang="en">${esc(x.n)}</b><span>${x.he}<br>${p.read?.[x.id]!=null?`הושלם: ${p.read[x.id]} מתוך 3`:'סיפור חדש'}</span></button>`).join('')}</div>`).join('')}</div>`;
+const storyText=x=>`<p class="story en" lang="en">${esc(x.t)}</p><p class="small">${x.g.split(', ').map(g=>{const[a,b]=g.split('=');return`<bdi class="en" lang="en">${esc(a)}</bdi>: ${esc(b)}`}).join(' | ')}</p>`;
+/* ---- משחקים ---- */
+let G=null;
+const GAMES=[['memory','זיכרון','מוצאים זוגות של מילה ותרגום','#ffd60a','<rect x="4" y="8" width="26" height="36" rx="5" fill="#2438e0"/><rect x="34" y="8" width="26" height="36" rx="5" fill="#fff"/><path d="M41 26l5 6 9-13" stroke="#2438e0" stroke-width="4" fill="none"/>'],['bubbles','בועות','מפוצצים את התרגום הנכון, 60 שניות','#8fe3f0','<circle cx="20" cy="30" r="17" fill="#2438e0"/><circle cx="46" cy="16" r="12" fill="#fff"/><circle cx="50" cy="40" r="8" fill="#ff5a3c"/>'],['match','התאמה','מחברים מילה לתרגום, 3 סבבים','#ffb19f','<path d="M14 14L50 38M14 38L50 14" stroke="#fff" stroke-width="5"/><circle cx="12" cy="13" r="8" fill="#2438e0"/><circle cx="12" cy="39" r="8" fill="#2438e0"/><circle cx="52" cy="13" r="8" fill="#ff5a3c"/><circle cx="52" cy="39" r="8" fill="#ff5a3c"/>'],['fast','בזק','נכון או לא נכון, 45 שניות','#b9c1ff','<path d="M36 2L14 30H30L24 50L50 20H34Z" fill="#2438e0"/>'],['listen','שומעים ובוחרים','מקשיבים למילה ובוחרים תרגום','#b8edc9','<path d="M6 18H18L34 5V47L18 34H6Z" fill="#2438e0"/><path d="M42 16Q50 26 42 36M50 9Q63 26 50 43" stroke="#ff5a3c" stroke-width="5" fill="none" stroke-linecap="round"/>']];
+const gpool=p=>{const seen={},a=[...shuf(Object.keys(p.words).filter(w=>WB[w]).map(w=>WB[w])),...shuf(WORDS[p.level])].filter(o=>!seen[o.h]&&(seen[o.h]=1));return a.slice(0,30)};
+const vGames=p=>head(p,`<h1>משחקי מילים</h1><p>${Object.keys(p.words).length?'קודם המילים שכבר למדת, ואחריהן מילים מהרמה שלך.':'משחקים עם מילים מהרמה שלך.'}</p>`)+`<div class="w sec"><div class="games">${GAMES.filter(g=>g[0]!=='listen'||canSay).map(g=>`<button data-a="game" data-v="${g[0]}" style="background:${g[3]}"><svg viewBox="0 0 64 52" aria-hidden="true">${g[4]}</svg><span><b>${g[1]}</b><br>${g[2]}${p.best?.[g[0]]!=null?`<br>שיא: ${p.best[g[0]]}`:''}</span></button>`).join('')}</div></div>`;
+function startGame(p,id){const a=gpool(p);G={id,a,score:0,n:0,bad:0};
+  if(id==='memory')G.cards=shuf(a.slice(0,6).flatMap(o=>[{w:o.w,x:o.w,e:1},{w:o.w,x:o.h}]));
+  if(id==='match')gMatch();if(id==='bubbles'||id==='fast'){G.end=Date.now()+(id==='fast'?45:60)*1e3;gRound();const g=G;g.iv=setInterval(()=>{if(G!==g)return clearInterval(g.iv);const l=Math.ceil((g.end-Date.now())/1e3),e=document.getElementById('clk');if(l<=0)return gOver();if(e)e.textContent=l},250)}
+  if(id==='listen')gRound();view='game';msg='';render();scrollTo(0,0);if(id==='listen')say(G.c.w)}
+function gMatch(){G.set=shuf(G.a).slice(0,5);G.L=shuf(G.set);G.R=shuf(G.set);G.got=[];G.sel=null;G.miss=null}
+function gRound(){const o=shuf(G.a.filter(x=>x!==G.c));G.c=o[0];G.op=shuf(o.slice(0,G.id==='listen'?4:6));G.miss=[];if(G.id==='fast'){G.yes=Math.random()<.5;G.sh=G.yes?o[0].h:o[1].h}}
+function gHit(){G.score++;bump(P(),'ok')}
+function gOver(){const p=P();clearInterval(G.iv);const id=G.id;
+  G.sc=id==='memory'?Math.max(10,100-Math.max(0,G.n-6)*6):id==='match'?Math.max(10,100-G.bad*7):id==='listen'?G.score*10:G.score;
+  G.coins=id==='memory'||id==='match'||id==='listen'?Math.round(G.sc/10):Math.min(15,Math.max(0,G.score));
+  p.best??={};G.rec=G.sc>(p.best[id]??-1);if(G.rec)p.best[id]=G.sc;give(p,G.coins);if(G.score)bump(p,'game');mark(p);G.over=1;save();if(view==='game'){render();focusNext()}}
+function vGame(p){const g=GAMES.find(x=>x[0]===G.id);
+  if(G.over)return`<div class="hero"><div class="w top"><div><h1>${G.rec&&G.sc?'שיא חדש!':'כל הכבוד על המשחק'}</h1><p>ניקוד: ${G.sc}. קיבלת ${G.coins} מטבעות.</p><div class="row"><button class="go" data-a="game" data-v="${G.id}" data-focus>עוד משחק</button><button class="txt" data-a="nav" data-v="games">כל המשחקים</button></div></div>${zig(p)}</div></div>`;
+  let b='';const clk=G.end?`<b style="font-size:26px"><span id="clk">${Math.max(0,Math.ceil((G.end-Date.now())/1e3))}</span> שניות, ${G.score} נקודות</b>`:'';
+  if(G.id==='memory')b=`<p>${G.n} ניסיונות</p><div class="mem">${G.cards.map((c,i)=>{const o=c.ok||c.up;return`<button data-a="flip" data-v="${i}" class="${c.ok?'ok':o?'':'shut'}" ${c.ok?'disabled':''} aria-label="${o?esc(c.x):'קלף סגור '+(i+1)}" ${o&&c.e?'lang="en"':''}>${o?esc(c.x):''}</button>`}).join('')}</div>`;
+  if(G.id==='match')b=`<p>סבב ${(G.r||0)+1} מתוך 3. בוחרים מילה ואז את התרגום שלה.</p><div class="two">${[['L','h'],['R','w']].map(([s,f])=>`<div>${G[s].map(o=>`<button data-a="pair" data-v="${s+'.'+o.w}" class="${G.got.includes(o.w)?'gone':G.sel===s+'.'+o.w?'sel':G.miss?.includes(s+'.'+o.w)?'miss':''}" ${f==='w'?'lang="en"':''}>${esc(o[f])}</button>`).join('')}</div>`).join('')}</div>`;
+  if(G.id==='bubbles')b=clk+`<div class="q" style="font-weight:800">${esc(G.c.h)}</div><div class="bub">${G.op.map((o,i)=>`<button data-a="pop" data-v="${i}" lang="en" class="${G.miss.includes(i)?'miss':''}">${o.w}</button>`).join('')}</div>`;
+  if(G.id==='fast')b=clk+`<div class="q en" lang="en" style="text-align:center;font-size:40px;font-weight:800;margin-bottom:4px">${G.c.w}</div><p style="text-align:center;font-size:26px">${esc(G.sh)}</p><p role="status" style="text-align:center;min-height:28px">${G.fb||' '}</p><div class="opts" style="direction:rtl"><button data-a="tf" data-v="1">נכון</button><button data-a="tf" data-v="0">לא נכון</button></div>`;
+  if(G.id==='listen')b=`<p>מילה ${G.n+1} מתוך 10</p><p><button class="go" data-a="say" data-v="${G.c.w}">השמעה חוזרת</button></p><div class="opts">${G.op.map((o,i)=>`<button data-a="hear" data-v="${i}" class="${G.show?o===G.c?'good':G.show===i+1?'bad':'':''}" ${G.show?'disabled':''} dir="auto">${esc(o.h)}</button>`).join('')}</div>${G.show?`<div class="fb"><bdi class="en" lang="en"><b>${G.c.w}</b></bdi>: ${esc(G.c.h)}</div><p style="margin-top:16px"><button class="go" data-a="hnext" data-focus>הלאה</button></p>`:G.peek?`<p class="q en" lang="en">${G.c.w}</p>`:'<button class="txt" data-a="peek">לא שומעים? הצגת המילה</button>'}`;
+  return`<div class="w sec"><div class="row" style="justify-content:space-between"><h1 style="font-size:28px">${g[1]}</h1><button class="txt" data-a="nav" data-v="games">יציאה</button></div>${b}</div>`}
+const gActs={
+  flip(v){const c=G.cards[v];if(G.wait||c.up||c.ok)return;c.up=1;const u=G.cards.filter(x=>x.up);if(u.length===2){G.n++;if(u[0].w===u[1].w){u.forEach(x=>{x.ok=1;x.up=0});gHit();if(G.score===6){render();return gOver()}}else{G.wait=1;const g=G;setTimeout(()=>{if(G!==g)return;u.forEach(x=>x.up=0);g.wait=0;render()},1100)}}render()},
+  pair(v){G.miss=null;const[s]=v.split('.');if(!G.sel||G.sel[0]===s)G.sel=G.sel===v?null:v;else if(G.sel.slice(2)===v.slice(2)){G.got.push(v.slice(2));G.sel=null;gHit();if(G.got.length===5){G.r=(G.r||0)+1;if(G.r===3)return gOver();gMatch()}}else{G.bad++;G.miss=[G.sel,v];G.sel=null}render()},
+  pop(v){if(G.op[v]===G.c){gHit();gRound()}else if(!G.miss.includes(+v)){G.miss.push(+v);G.score=Math.max(0,G.score-1)}render()},
+  tf(v){if(!!+v===G.yes){gHit();G.fb='נכון'}else{G.score=Math.max(0,G.score-1);G.fb='לא. '+`<bdi class="en">${G.c.w}</bdi>: ${esc(G.c.h)}`}gRound();render()},
+  hear(v){if(G.show)return;G.show=+v+1;if(G.op[v]===G.c)gHit();render();focusNext()},
+  hnext(){G.n++;G.show=0;G.peek=0;if(G.n===10)return gOver();gRound();render();say(G.c.w)},peek(){G.peek=1;render()}};
+/* ---- חנות ולוח משפחתי ---- */
+const vShop=p=>`<h2 style="margin-top:32px">הארון של זיגי</h2><p>יש לך ${p.coins||0} מטבעות.</p><p role="status">${p.shopMsg?esc(p.shopMsg):''}</p><div class="shop">${ITEMS.map(i=>{const own=!i[4]||p.items?.includes(i[0]),on=(p.wear?.[i[2]]||(i[2]==='c'?'c1':'a0'))===i[0];return`<button data-a="shop" data-v="${i[0]}" class="${on?'sel':''}" aria-pressed="${on}">${ziggy(i[2]==='c'?i[0]:p.wear?.c||'c1',i[2]==='a'?i[0]:'a0')}<b>${i[1]}</b><span>${on?'בשימוש':own?'לבחירה':i[4]+' מטבעות'}</span></button>`}).join('')}</div>`;
+const vBoard=()=>db.ps.length<2?'':`<h2 style="margin-top:32px">הטבלה המשפחתית השבוע</h2><p class="small">כל מי שלומד במכשיר הזה.</p>${[...db.ps].sort((a,b)=>pts(b)-pts(a)).map((x,i)=>`<div class="sk" style="grid-template-columns:30px minmax(0,1fr) auto"><b>${i+1}</b><span>${esc(x.name)}</span><b>${pts(x)} נקודות</b></div>`).join('')}`;
+
+/* ---- בדיקת תשובות ---- */
+function credit(p,q,ok){
+  const L=p.log[q.k]??=[0,0];L[1]++;if(ok){L[0]++;give(p,2);bump(p,'ok');if(p.ses)p.ses.got=(p.ses.got||0)+2}
+  if(q.w){const o=p.words[q.w]??={b:0,due:0};o.b=ok?Math.min(6,o.b+1):1;o.due=day()+(ok?[0,1,2,4,8,16,30][o.b]:1)}
+  if(q.id&&!q.test){p.miss=p.miss.filter(m=>m!==q.id);if(!ok)p.miss.push(q.id)}
+}
+function answer(val){const p=P(),s=p.ses,q=s.steps[s.i];if(q.done)return;
+  if(val!==null&&!String(val).trim())return;
+  const ok=val!==null&&(q.t==='order'?norm(val)===norm(q.a):q.o?val===q.a:norm(val)===norm(q.a));
+  if(q.test){q.done=1;q.ok=ok;q.val=val;if(s.kind==='level')credit(p,q,ok);advance();return}
+  if(q.tries==null){q.tries=1;q.ok=ok;credit(p,q,ok);if(!ok&&val!==null)q.bad=val;if(ok||val===null)q.done=1}
+  else{q.done=1;q.fixed=ok;if(!ok)q.bad2=val}
+  q.val=val;if(q.t==='order'&&!q.done){q.out=[];}
+  save();render();focusNext()}
+function advance(){const p=P(),s=p.ses;s.i++;
+  if(s.i>=s.steps.length&&!(s.kind==='place'&&nextPlace(p)))finish(p);
+  save();render();scrollTo(0,0);focusNext()}
+function finish(p){const s=p.ses,q=s.steps.filter(x=>x.t==='q'||x.t==='order'),ok=q.filter(x=>x.ok).length;
+  s.end={ok,n:q.length};mark(p);if(s.kind==='lesson'||s.kind==='story'){give(p,10);s.got=(s.got||0)+10;bump(p,'les')}
+  if(s.kind==='story'){p.read??={};p.read[s.st]=Math.max(p.read[s.st]||0,ok)}
+  if(s.kind==='lesson'){const m=q.filter(x=>x.main),r=m.filter(x=>x.ok).length/m.length,o=p.units[s.u]??={best:0,n:0};o.n++;o.best=Math.max(o.best,r);s.end.r=r;s.end.mok=m.filter(x=>x.ok).length;s.end.mn=m.length;p.lessons++}
+  if(s.kind==='level'){s.end.pass=ok>=8;s.end.from=p.level;if(s.end.pass){if(p.level<4){p.level++;p.skills={}}else p.master=1}}
+  if(s.kind==='place')s.end.level=p.level}
+function focusNext(){const e=app.querySelector('[data-focus]');if(e)e.focus({preventScroll:true})}
+const canSay='speechSynthesis'in window&&'SpeechSynthesisUtterance'in window;
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+
+/* ---- מסכים ---- */
+const lvName=l=>`רמה ${l+1}: ${LEVELS[l]}`;
+const GR=['','','','','','ה׳','ו׳','ז׳','ח׳','ט׳','י׳','י״א','י״ב'];
+const vJoin=()=>`<div class="hero"><div class="w start"><div><h1>אנגלית במסלול אישי</h1><p>נרשמים, עושים מבחן רמה קצר ומקבלים תוכנית שמתאימה בדיוק לך: שיעורים קצרים, משחקי מילים וסיפורים.</p></div>
+<svg viewBox="0 0 360 300" role="img" aria-label="עמוד שלטים: was, is, will be"><circle cx="290" cy="62" r="40" fill="#ffd60a"/><path d="M0 262Q90 214 190 246T360 226V300H0Z" fill="#1826a8"/><rect x="172" y="24" width="16" height="250" rx="4" fill="#0f1870"/><rect x="172" y="24" width="6" height="250" rx="3" fill="#8590ff"/><g font-family="Rubik,Arial" font-weight="800" font-size="30" text-anchor="middle" style="direction:ltr"><path d="M54 44H214V94H54L28 69Z" fill="#fff"/><text x="128" y="80" fill="#11143a">was</text><path d="M118 108H262V158H118Z" fill="#ffd60a"/><text x="190" y="143" fill="#11143a">is</text><path d="M146 172H306L332 197L306 222H146Z" fill="#ff5a3c"/><text x="228" y="207" fill="#11143a">will be</text></g></svg></div></div>
+<div class="w sec">${db.ps.length?`<h2>ממשיכים מאיפה שעצרנו</h2><div class="row" style="margin-bottom:28px">${db.ps.map(p=>`<button data-a="pick" data-v="${p.id}"><b>${esc(p.name)}</b>, כיתה ${GR[p.grade]}</button>`).join('')}</div>`:''}
+<h2>הרשמה</h2><form id="reg"><label for="r-name">שם פרטי או כינוי<input id="r-name" maxlength="20" autocomplete="off" required value="${esc(reg.name)}"></label>
+<label for="r-grade">כיתה<select id="r-grade" required><option value="">בחירת כיתה</option>${[5,6,7,8,9,10,11,12].map(g=>`<option value="${g}" ${reg.grade==g?'selected':''}>כיתה ${GR[g]}</option>`).join('')}</select></label>
+<label for="r-len">אורך שיעור<select id="r-len"><option value="4" ${reg.len=='4'?'selected':''}>קצר: 4 שאלות תרגול ו-3 מילים חדשות</option><option value="6" ${reg.len=='6'?'selected':''}>רגיל: 6 שאלות תרגול ו-5 מילים חדשות</option></select></label>
+<button class="go">הרשמה והתחלת מבחן הרמה</button></form>
+<p class="small" style="margin-top:16px">ההתקדמות נשמרת רק בדפדפן הזה. אין צורך בשם משפחה, טלפון או אימייל.</p>${vRestore()}</div>`;
+const vRestore=()=>`<details><summary>יש לי קוד גיבוי ממכשיר אחר</summary><label for="r-code">הדבקת הקוד<textarea id="r-code" class="en" rows="3"></textarea></label><button data-a="restore">שחזור</button></details><p role="status">${esc(msg)}</p>`;
+const head=(p,big)=>`<div class="hero"><div class="w">${big}</div></div><nav aria-label="ניווט"><div class="w">${[['home','מסלול'],['games','משחקים'],['stories','סיפורים'],['tenses','זמנים'],['words','מילים'],['me','אני']].map(([v,n])=>`<button data-a="nav" data-v="${v}" ${view===v?'aria-current="page"':''}>${n}</button>`).join('')}</div></nav>`;
+const lvBar=p=>`<div class="lv" role="img" aria-label="${lvName(p.level)} מתוך 5">${LEVELS.map((_,i)=>`<i class="${i<=p.level?'on':''}"></i>`).join('')}</div>`;
+const unitLi=(p,u,now)=>`<li class="${mastered(p,u.id)?'done':''} ${now?'now':''}"><button data-a="unit" data-v="${u.id}"><span>${mix(u.n)}</span><small>${mastered(p,u.id)?'הושלם':p.units[u.id]?'כדאי לחזור':SK[u.k]}</small></button></li>`;
+function vHome(p){const n=nextUnit(p),left=plan(p).filter(u=>!mastered(p,u.id)).length;
+  return head(p,`<div class="top"><div>${purse(p)}<h1>שלום ${esc(p.name)}</h1><p>${lvName(p.level)}</p></div>${zig(p)}</div>${lvBar(p)}<p>${n?`נשארו ${left} תחנות עד מבחן העלייה.`:p.master?'כל הרמות הושלמו. אפשר להמשיך לחזור ולתרגל.':'כל התחנות הושלמו. אפשר לגשת למבחן.'}</p><div class="row">${p.ses&&!p.ses.end?'<button class="go" data-a="resume">המשך מהמקום שעצרנו</button>':n?`<button class="go" data-a="unit" data-v="${n.id}">${p.lessons?'לשיעור הבא':'לשיעור הראשון'}</button>`:'<button class="go" data-a="level">למבחן העלייה</button>'}</div>`)+
+  `<div class="w sec">${vDay(p)}<h2>התוכנית האישית</h2><p class="small">התחנות מסודרות לפי מבחן הרמה: קודם מה שהכי כדאי לחזק.</p><ol class="route">${plan(p).map(u=>unitLi(p,u,n&&u.id===n.id)).join('')}<li class="${p.master?'done':n?'':'now'}"><button data-a="level" ${n?'disabled':''}><span>מבחן עלייה ברמה</span><small>10 שאלות, 8 נכונות לפחות</small></button></li></ol>
+  ${p.level?`<details><summary>חזרה על נושאים מרמות קודמות</summary>${UNITS.slice(0,p.level).map((a,l)=>`<h3>${lvName(l)}</h3><ol class="route" style="margin-bottom:18px">${a.map(u=>unitLi(p,u)).join('')}</ol>`).join('')}</details>`:''}</div>`}
+const vTenses=p=>head(p,'<h1>תרגול זמנים</h1><p>10 שאלות חדשות בכל פעם, לפי הרמה שלך.</p>')+`<div class="w sec">${['present','past','future'].map(k=>`<div style="margin-bottom:26px"><h2>${SK[k]}</h2>${TENSES.filter(t=>t.k===k&&t.l<=p.level).map(t=>`<p><b>${mix(t.n)}</b><br>${mix(t.h)}</p>`).join('')}<button data-a="drill" data-v="${k}">תרגול ${SK[k]}</button></div>`).join('')}<button class="go" data-a="drill" data-v="">תרגול מעורב של כל הזמנים</button></div>`;
+function vWords(p){const ks=Object.keys(p.words).filter(w=>WB[w]),d=due(p).length;return head(p,`<h1>אוצר מילים</h1><p>${ks.length} מילים נלמדו, ${d} מחכות לחזרה היום.</p><button class="go" data-a="words">${d?'חזרה על מילים':'לימוד מילים חדשות'}</button>`)+`<div class="w sec"><p role="status">${esc(msg)}</p>${ks.length?`<h2>המילים שלי</h2><ul class="wl">${ks.map(w=>`<li><span class="en" lang="en"><b>${w}</b></span><span>${esc(WB[w].h)}${p.words[w].b>=4?' ✓':''}</span></li>`).join('')}</ul><p class="small" style="margin-top:12px">הסימן ✓ מופיע ליד מילים שכבר יושבות טוב בזיכרון.</p>`:'<p>עוד לא נלמדו מילים. אפשר להתחיל עכשיו, או ללמוד אותן בתוך השיעורים.</p>'}</div>`}
+const skBars=o=>Object.keys(SK).filter(k=>o?.[k]?.[1]).map(k=>{const[a,b]=o[k];return`<div class="sk"><span>${SK[k]}</span><div class="bar"><i style="width:${a/b*100}%"></i></div><span>${a}/${b}</span></div>`}).join('');
+const report=p=>`דוח התקדמות באנגלית\nשם: ${p.name}, כיתה ${GR[p.grade]}\nרמה בהתחלה: ${p.first+1} מתוך 5\nרמה עכשיו: ${p.level+1} מתוך 5 (${LEVELS[p.level]})\nשיעורים שהושלמו: ${p.lessons}\nמילים שנלמדו: ${Object.keys(p.words).length}\nתשובות נכונות בניסיון ראשון:\n${Object.keys(p.log).map(k=>`${SK[k]}: ${p.log[k][0]} מתוך ${p.log[k][1]}`).join('\n')||'עדיין אין נתונים'}`;
+const code=p=>btoa(unescape(encodeURIComponent(JSON.stringify({...p,ses:null}))));
+const vMe=p=>head(p,`<h1>ההתקדמות שלי</h1><p>התחלנו ברמה ${p.first+1}, ועכשיו ברמה ${p.level+1} מתוך 5.</p>${lvBar(p)}`)+`<div class="w sec"><div class="nums"><div><b>${p.lessons}</b>שיעורים</div><div><b>${Object.keys(p.words).length}</b>מילים</div><div><b>${U.filter(u=>mastered(p,u.id)).length}/25</b>נושאים</div><div><b>${p.last>=day()-1?p.streak:0}</b>ימים ברצף</div></div>
+${vBoard()}${vShop(p)}<h2 style="margin-top:32px">תשובות נכונות בניסיון ראשון</h2>${skBars(p.log)||'<p>הנתונים יופיעו אחרי השיעור הראשון.</p>'}
+<h2 style="margin-top:32px">דוח למורה וגיבוי</h2><p>הדוח הוא טקסט קצר שאפשר לשלוח למורה. קוד הגיבוי מעביר את ההתקדמות למכשיר אחר.</p><div class="row"><button data-a="copy" data-v="report">העתקת דוח למורה</button><button data-a="copy" data-v="code">העתקת קוד גיבוי</button></div><p role="status" style="margin-top:12px">${esc(msg)}</p><textarea id="manual" readonly hidden rows="5" aria-label="טקסט להעתקה"></textarea>
+<div class="row" style="margin-top:24px"><button data-a="replace">מבחן רמה מחדש</button><button data-a="out">החלפת תלמיד/ה</button><button class="txt" data-a="del">מחיקת הפרופיל</button></div><div id="sure" hidden class="fb"><p>למחוק את כל ההתקדמות של ${esc(p.name)}? אי אפשר לבטל.</p><div class="row"><button data-a="del2">כן, למחוק</button><button data-a="nodel">לא</button></div></div></div>`;
+function vSes(p){const s=p.ses;if(s.end)return vEnd(p);const q=s.steps[s.i],pl=s.kind==='place';
+  const top=`<div class="w sec"><div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="small">${pl?`מבחן רמה, שאלה ${s.i+1}`:esc(q.part||'')}</span><button class="txt" data-a="exit">שמירה ויציאה</button></div>${pl?'':`<div class="bar" role="progressbar" aria-label="התקדמות" aria-valuenow="${s.i}" aria-valuemax="${s.steps.length}"><i style="width:${s.i/s.steps.length*100}%"></i></div>`}`;
+  const next='<button class="go" data-a="next" data-focus>הלאה</button>';let b='';
+  if(q.t==='read'){const x=SB[q.st];return top+`<h2 class="en" lang="en" style="text-align:left">${esc(x.n)}</h2>${storyText(x)}<div class="row">${next}${canSay?`<button data-a="tell" data-v="${x.id}">הקראת הסיפור</button>`:''}</div></div>`}
+  if(q.t==='teach'){const u=UB[q.u];b=`<h2>${mix(u.n)}</h2><ul>${u.r.map(x=>`<li>${mix(x)}</li>`).join('')}</ul><h3>דוגמאות</h3>${u.e.map(e=>`<div class="ex"><span class="en" lang="en">${esc(e[0])}${/^(Do|Did|Where|How)\b(?! not)/.test(e[0])?'?':'.'}</span>${esc(e[1])}</div>`).join('')}${next}`}
+  else if(q.t==='card'){const o=WB[q.w];b=`<div class="q en" lang="en" style="font-size:44px;font-weight:800;text-align:center">${o.w}</div><p style="text-align:center;font-size:24px">${esc(o.h)}</p><div class="ex"><span class="en" lang="en">${esc(o.e)}</span></div><div class="row">${next}${canSay?`<button data-a="say" data-v="${o.w}">השמעה</button>`:''}</div>`}
+  else{
+    if(q.t==='order'){b=`<p>בונים את המשפט באנגלית לפי הסדר:</p><div class="q">${esc(q.p)}</div>`+(q.done?'':`<div class="tiles out" aria-label="המשפט שלי">${q.out.map((x,i)=>`<button data-a="back" data-v="${i}">${esc(q.pool[x])}</button>`).join('')}</div><div class="tiles">${q.pool.map((x,i)=>q.out.includes(i)?'':`<button data-a="put" data-v="${i}">${esc(x)}</button>`).join('')}</div><button class="go" data-a="chk" ${q.out.length<q.pool.length?'disabled':''}>בדיקה</button>`)}
+    else{b=(q.tag?`<p><b>${mix(q.tag)}</b></p>`:'')+(q.listen&&!q.tries&&!q.peek?`<p>מה המילה שנשמעת?</p><p><button class="go" data-a="say" data-v="${q.w}">השמעה</button> <button class="txt" data-a="qpeek">הצגת המילה</button></p>`:`<div class="q ${q.he?'':'en'}" ${q.he?'':'lang="en"'}>${esc(q.p)}</div>`)+(q.st?`<details style="margin:0 0 14px"><summary>לקרוא שוב את הסיפור</summary>${storyText(SB[q.st])}</details>`:'');
+      if(q.o)b+=`<div class="opts">${q.o.map((o,i)=>{const c=q.done&&!q.test&&o===q.a?'good':o===q.bad||o===q.bad2?'bad':'';return`<button data-a="opt" data-v="${i}" class="${c}" ${q.done||c?'disabled':''} dir="auto">${esc(o)}</button>`}).join('')}</div>`;
+      else if(!q.done)b+=`<form id="ans"><label for="a-in">התשובה באנגלית<input id="a-in" class="en" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" data-focus></label><button class="go">בדיקה</button></form>`}
+    if(!q.done&&(q.test||q.tries==null))b+=`<button class="txt" data-a="skip" style="margin-top:10px">לא יודע/ת</button>`;
+    if(q.tries&&!q.test){const ans=`<bdi class="en"><b>${esc(q.a)}</b></bdi>`;
+      b+=`<div class="fb" role="status">${!q.done?`<b class="r">עוד לא. מנסים שוב</b><br>רמז: ${q.hint.split('\n').map(mix).join('<br>')}`:q.ok?`<b class="g">נכון</b>${q.t==='order'?'<br>'+ans:''}`:`<b class="${q.fixed?'g':'r'}">${q.fixed?'נכון בניסיון השני':'הפעם לא'}</b><br>התשובה: ${ans}<br>${q.hint.split('\n').map(mix).join('<br>')}`}</div>`;
+      if(q.done)b+=`<div style="margin-top:16px">${next}</div>`}}
+  return top+b+'</div>'}
+function vEnd(p){const s=p.ses,e=s.end;let h,t,b='';
+  if(s.kind==='place'){h=lvName(e.level);t='זו נקודת ההתחלה שלך. התוכנית האישית מוכנה.';b=`<h2>מה ראינו במבחן</h2>${skBars(p.skills)}<p class="small">קביעת הרמה היא הערכה לפי מבחן קצר. אם השיעורים קלים או קשים מדי, אפשר לעשות את המבחן שוב.</p>`}
+  else if(s.kind==='level'){h=e.pass?(e.from<4?'עלית רמה!':'סיימת את כל הרמות!'):'עוד קצת תרגול ומנסים שוב';t=`${e.ok} תשובות נכונות מתוך ${e.n}.`;const w=s.steps.filter(q=>!q.ok);b=w.length?`<h2>מה כדאי לבדוק שוב</h2>${w.map(q=>`<div class="ex"><span class="en" lang="en">${esc(q.p)}</span>התשובה: <bdi class="en">${esc(q.a)}</bdi></div>`).join('')}`:''}
+  else{h=s.kind==='lesson'?(e.r>=.7?'התחנה הושלמה':'כדאי לעבור כאן שוב'):s.kind==='story'?'הסיפור הושלם':'סיימנו את התרגול';t=s.kind==='lesson'?`${e.mok} מתוך ${e.mn} נכונות בניסיון ראשון בנושא ${UB[s.u].n}.`:`${e.ok} מתוך ${e.n} נכונות בניסיון ראשון.`;
+    if(s.kind==='lesson'&&e.r<.7)b='<p>הנושא נשאר במסלול. בשיעור הבא נחזור על ההסבר ועל השאלות שהיו קשות.</p>'}
+  return`<div class="hero"><div class="w"><div style="max-width:170px;float:left;width:36%">${zig(p)}</div><h1>${h}</h1><p>${mix(t)}</p>${s.got?`<p>קיבלת ${s.got} מטבעות.</p>`:''}${s.kind==='place'||s.kind==='level'?lvBar(p):''}<button class="go" data-a="done" data-focus>למסלול שלי</button>${s.kind==='drill'||s.kind==='words'?' <button class="txt" data-a="again">עוד סבב</button>':''}</div></div><div class="w sec">${b}</div>`}
+function render(){const p=P();if(view!=='game'&&G){clearInterval(G.iv);G=null}if(view==='game'&&(!G||!p))view='games';
+  app.innerHTML=(!p?vJoin():view==='ses'&&p.ses?vSes(p):p.level==null?`<div class="hero"><div class="w"><h1>שלום ${esc(p.name)}</h1><p>לפני שמתחילים, עושים מבחן רמה: בדרך כלל 10 עד 15 שאלות, בלי ציון. אפשר לסמן "לא יודע/ת".</p><div class="row"><button class="go" data-a="${p.ses?'resume':'place'}">${p.ses?'המשך המבחן':'התחלת המבחן'}</button><button class="txt" data-a="out">החלפת תלמיד/ה</button></div></div></div>`:({home:vHome,games:vGames,game:vGame,stories:vStories,tenses:vTenses,words:vWords,me:vMe}[view]||vHome)(p))+(stored?'':'<p class="w fb">הדפדפן לא מאפשר שמירה, ולכן ההתקדמות תימחק כשהדף ייסגר. אפשר להעתיק קוד גיבוי במסך "אני".</p>')}
+async function copy(t){try{await navigator.clipboard.writeText(t);msg='הועתק. אפשר להדביק בהודעה או במסמך.';render()}catch(e){msg='ההעתקה האוטומטית נחסמה. אפשר לסמן ולהעתיק מכאן:';render();const m=document.getElementById('manual');m.hidden=false;m.value=t;m.select()}}
+const valid=o=>{if(!o||typeof o.name!=='string'||!(o.grade>=5&&o.grade<=12))return null;const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},num=x=>Number.isFinite(x)?x:0,pair=x=>Object.fromEntries(Object.keys(SK).filter(k=>Array.isArray(obj(x)[k])).map(k=>[k,[num(x[k][0]),num(x[k][1])]]));
+  const lv=Number.isInteger(o.level)&&o.level>=0&&o.level<5?o.level:null;
+  return{id:'p'+Date.now(),name:o.name.slice(0,20),grade:o.grade|0,len:o.len==4?4:6,level:lv,first:lv==null?undefined:Number.isInteger(o.first)&&o.first>=0&&o.first<5?o.first:lv,skills:pair(o.skills),log:pair(o.log),
+  units:Object.fromEntries(Object.keys(obj(o.units)).filter(k=>UB[k]).map(k=>[k,{best:num(o.units[k]?.best),n:num(o.units[k]?.n)}])),words:Object.fromEntries(Object.keys(obj(o.words)).filter(k=>WB[k]).map(k=>[k,{b:Math.max(0,Math.min(6,num(o.words[k]?.b)|0)),due:num(o.words[k]?.due)}])),
+  miss:(Array.isArray(o.miss)?o.miss:[]).filter(m=>typeof m==='string'&&UB[m.split('.')[0]]),lessons:num(o.lessons),streak:num(o.streak),last:num(o.last),coins:Math.max(0,num(o.coins)),items:(Array.isArray(o.items)?o.items:[]).filter(i=>IT[i]),wear:Object.fromEntries(['c','a'].filter(k=>IT[obj(o.wear)[k]]?.[2]===k).map(k=>[k,o.wear[k]])),best:Object.fromEntries(GAMES.map(g=>g[0]).filter(k=>Number.isFinite(obj(o.best)[k])).map(k=>[k,o.best[k]])),read:Object.fromEntries(Object.keys(SB).filter(k=>Number.isFinite(obj(o.read)[k])).map(k=>[k,o.read[k]])),master:o.master?1:0,ses:null}};
+app.addEventListener('submit',e=>{e.preventDefault();
+  if(e.target.id==='ans')return answer(document.getElementById('a-in').value);
+  if(e.target.id==='reg'){const n=reg.name.trim();if(!n||!reg.grade)return;
+    const p={id:'p'+Date.now(),name:n,grade:+reg.grade,len:+reg.len,level:null,skills:{},units:{},words:{},miss:[],log:{},lessons:0,streak:0,last:0,ses:null};
+    db.ps.push(p);db.cur=p.id;reg={name:'',grade:'',len:'6'};view='home';msg='';save();render();scrollTo(0,0)}});
+app.addEventListener('input',e=>{const k={'r-name':'name','r-grade':'grade','r-len':'len'}[e.target.id];if(k){reg[k]=e.target.value;window.claude?.hot?.snapshot(()=>({reg,view}))}});
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const p=P(),v=b.dataset.v,s=p?.ses,q=s?.steps[s.i];
+  if(gActs[b.dataset.a]){if(G&&!G.over)gActs[b.dataset.a](v);return}
+  ({game(){startGame(p,v)},story(){startStory(p,v)},tell(){say(SB[v].t)},qpeek(){q.peek=1;render()},
+  shop(){const i=IT[v];p.items??=[];p.wear??={};p.shopMsg='';if(i[4]&&!p.items.includes(v)){if((p.coins||0)<i[4]){p.shopMsg=`חסרים עוד ${i[4]-(p.coins||0)} מטבעות.`;save();render();return}p.coins-=i[4];p.items.push(v)}p.wear[i[2]]=v;save();render()},
+  pick(){db.cur=v;view='home';msg='';save();render()},
+  restore(){try{const o=valid(JSON.parse(decodeURIComponent(escape(atob(document.getElementById('r-code').value.trim())))));if(!o)throw 0;db.ps.push(o);db.cur=o.id;view='home';msg='';save();render()}catch(x){msg='הקוד לא תקין. כדאי להעתיק אותו שוב במלואו.';render()}},
+  nav(){view=v;msg='';if(p)p.shopMsg='';render();scrollTo(0,0)},place(){startPlace(p)},replace(){startPlace(p)},resume(){view='ses';render()},unit(){startLesson(p,v)},level(){if(!nextUnit(p))startLevel(p)},
+  drill(){startDrill(p,v)},words(){startWords(p)},opt(){answer(q.o[v])},skip(){answer(null)},next(){advance()},say(){say(v)},
+  put(){q.out.push(+v);save();render()},back(){q.out.splice(+v,1);save();render()},chk(){answer(q.out.map(i=>q.pool[i]).join(' '))},
+  exit(){view='home';save();render()},done(){p.ses=null;view='home';save();render();scrollTo(0,0)},again(){s.kind==='drill'?startDrill(p,s.dk):startWords(p)},
+  copy(){copy(v==='code'?code(p):report(p))},out(){db.cur=null;msg='';save();render()},del(){document.getElementById('sure').hidden=false},nodel(){document.getElementById('sure').hidden=true},
+  del2(){db.ps=db.ps.filter(x=>x!==p);db.cur=null;msg='הפרופיל נמחק.';save();render()}})[b.dataset.a]?.()});
+const start=d=>{if(d?.reg)reg=d.reg;if(d?.view)view=d.view;render()};
+render();window.claude?.hot?.ready?.(start);
+// התקנה כאפליקציה: פעיל רק באתר עצמאי עם הקבצים הנלווים
+if(!window.claude&&location.protocol==='https:'&&!/claude/.test(location.hostname)){const add=(rel,href)=>{const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)};add('manifest','manifest.webmanifest');add('apple-touch-icon','icon-180.png');navigator.serviceWorker?.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
